@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study & Chill｜青春校園</title>
+
+<style>
+/* ===== 基本設定 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Sans TC", sans-serif;
+    background: #e9f5ff;
+    color: #385b78;
+    transition: 0.5s;
+}
+
+/* ===== 主題背景 ===== */
+body[data-theme="campus"] {
+    --main: #75afd8;
+    --light: #e8f5ff;
+    --text: #355b7b;
+    --card: rgba(255,255,255,0.86);
+    --bg: #dceeff;
+}
+
+body[data-theme="night"] {
+    --main: #a99be5;
+    --light: #343653;
+    --text: #ffffff;
+    --card: rgba(45,48,75,0.9);
+    --bg: #20243a;
+}
+
+body[data-theme="cafe"] {
+    --main: #ae805b;
+    --light: #f7eddf;
+    --text: #654c38;
+    --card: rgba(255,250,241,0.92);
+    --bg: #f0e7d9;
+}
+
+body[data-theme="pet"] {
+    --main: #e6a0b7;
+    --light: #fff0f4;
+    --text: #80566a;
+    --card: rgba(255,247,248,0.93);
+    --bg: #fbeaf0;
+}
+
+body[data-theme="forest"] {
+    --main: #809c76;
+    --light: #edf4e9;
+    --text: #425a40;
+    --card: rgba(248,250,244,0.92);
+    --bg: #e8efe3;
+}
+
+/* ===== 首頁背景 ===== */
+.hero {
+    min-height: 100vh;
+    position: relative;
+    background:
+      linear-gradient(
+        rgba(24,55,82,0.15),
+        rgba(24,55,82,0.25)
+      ),
+      url("campus-anime.jpg") center/cover no-repeat;
+    padding: 25px 7%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 其他主題背景 */
+body[data-theme="night"] .hero {
+    background: linear-gradient(135deg,#171c38,#403b69,#222943);
+}
+
+body[data-theme="cafe"] .hero {
+    background: linear-gradient(135deg,#e7d3b8,#f8eddd,#b99a7c);
+}
+
+body[data-theme="pet"] .hero {
+    background: linear-gradient(135deg,#ffdce8,#fff0c9,#e8eaff);
+}
+
+body[data-theme="forest"] .hero {
+    background: linear-gradient(135deg,#a8c49b,#e1edcf,#789775);
+}
+
+/* ===== 導覽列 ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 22px;
+    background: var(--card);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--main);
+}
+
+/* ===== 主視覺 ===== */
+.welcome {
+    text-align: center;
+    margin: 65px auto 30px;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+
+.welcome h1 {
+    font-size: clamp(30px,5vw,55px);
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+/* ===== 主題選擇 ===== */
+.theme-box {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.theme-box select {
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: none;
+    background: white;
+    color: #496b88;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* ===== 計時器 ===== */
+.timer-card {
+    width: min(100%, 430px);
+    margin: 0 auto 35px;
+    padding: 30px;
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+    color: var(--text);
+}
+
+.timer-card h2 {
+    margin-bottom: 12px;
+}
+
+.timer {
+    font-size: 65px;
+    font-weight: bold;
+    margin: 15px 0;
+    letter-spacing: 3px;
+}
+
+.timer-card input {
+    width: 75px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+    margin: 10px;
+}
+
+.btn {
+    border: none;
+    border-radius: 25px;
+    padding: 11px 22px;
+    margin: 5px;
+    background: var(--main);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+/* ===== 功能卡片 ===== */
+.features {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+    max-width: 1050px;
+    width: 100%;
+    margin: auto auto 25px;
+}
+
+.feature-card {
+    background: var(--card);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 23px 12px;
+    text-align: center;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+}
+
+.feature-card .emoji {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.feature-card h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.feature-card p {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* ===== 鼓勵小語 ===== */
+.quote {
+    text-align: center;
+    color: white;
+    font-size: 17px;
+    margin: 15px auto;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+/* ===== 手機版 ===== */
+@media(max-width:700px) {
+    .hero {
+        padding: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .features {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .welcome {
+        margin-top: 45px;
+    }
+
+    .timer {
+        font-size: 52px;
+    }
+}
+</style>
+</head>
+
+<body data-theme="campus">
+
+<section class="hero">
+
+    <!-- 導覽列 -->
+    <nav class="navbar">
+        <div class="logo">🌸 Study & Chill</div>
+
+        <div class="nav-links">
+            <a href="#home">首頁</a>
+            <a href="#timer">讀書計時</a>
+            <a href="#features">功能介紹</a>
+            <a href="#theme">主題設定</a>
+        </div>
+    </nav>
+
+    <!-- 歡迎畫面 -->
+    <div class="welcome" id="home">
+        <h1>青春正好，開始今天的努力吧！</h1>
+        <p>Every little step makes a difference.</p>
+        <p style="margin-top:15px;">☀️ 讓我們一起度過美好的讀書時光！</p>
+    </div>
+
+    <!-- 主題切換 -->
+    <div class="theme-box" id="theme">
+        <select id="themeSelect" onchange="changeTheme(this.value)">
+            <option value="campus">☀️ 青春校園動漫風</option>
+            <option value="night">🌙 深夜寧靜風</option>
+            <option value="cafe">☕ 日式咖啡廳風</option>
+            <option value="pet">🐻 可愛寵物風</option>
+            <option value="forest">🌿 森林療癒風</option>
+        </select>
+    </div>
+
+    <!-- 讀書計時器 -->
+    <div class="timer-card" id="timer">
+        <h2>📚 專注讀書時間</h2>
+        <p>設定今天想要努力的時間吧！</p>
+
+        <div>
+            <input type="number" id="minutes"
+                   value="25" min="1" max="180">
+            <span>分鐘</span>
+        </div>
+
+        <div class="timer" id="display">25:00</div>
+
+        <button class="btn" onclick="startTimer()">開始</button>
+        <button class="btn" onclick="pauseTimer()">暫停</button>
+        <button class="btn" onclick="resetTimer()">重設</button>
+    </div>
+
+    <!-- 功能區 -->
+    <div class="features" id="features">
+
+        <a href="mood.html" class="feature-card">
+            <div class="emoji">💗</div>
+            <h3>心情日記</h3>
+            <p>寫下今天的心情</p>
+        </a>
+
+        <a href="music.html" class="feature-card">
+            <div class="emoji">🎧</div>
+            <h3>音樂推薦</h3>
+            <p>尋找適合你的歌曲</p>
+        </a>
+
+        <a href="statistics.html" class="feature-card">
+            <div class="emoji">📊</div>
+            <h3>讀書統計</h3>
+            <p>記錄每天的努力</p>
+        </a>
+
+        <a href="game.html" class="feature-card">
+            <div class="emoji">🎮</div>
+            <h3>休息樂園</h3>
+            <p>玩個小遊戲放鬆一下</p>
+        </a>
+
+    </div>
+
+    <!-- 鼓勵小語 -->
+    <div class="quote" id="quote">
+        🌷 不用一次做到完美，每一步都算數。
+    </div>
+
+</section>
+
+<script>
+/* ===== 主題切換 ===== */
+function changeTheme(theme) {
+    document.body.dataset.theme = theme;
+
+    localStorage.setItem("studyTheme",theme);
+}
+
+/* 載入之前的主題 */
+const savedTheme = localStorage.getItem("studyTheme");
+
+if(savedTheme) {
+    document.body.dataset.theme = savedTheme;
+    document.getElementById("themeSelect").value = savedTheme;
+}
+
+/* ===== 計時器 ===== */
+let timeLeft = 25 * 60;
+let timerInterval = null;
+let running = false;
+
+function updateDisplay() {
+    let min = Math.floor(timeLeft / 60);
+    let sec = timeLeft % 60;
+
+    document.getElementById("display").textContent =
+        String(min).padStart(2,"0") + ":" +
+        String(sec).padStart(2,"0");
+}
+
+/* 開始 */
+function startTimer() {
+    if(running) return;
+
+    if(timeLeft <= 0) {
+        resetTimer();
+    }
+
+    running = true;
+
+    timerInterval = setInterval(function() {
+        timeLeft--;
+        updateDisplay();
+
+        if(timeLeft <= 0) {
+            clearInterval(timerInterval);
+            running = false;
+
+            alert("🎉 太棒了！你完成今天的專注時間！\n記得好好休息一下喔！");
+
+            document.getElementById("quote").textContent =
+                "🌸 你已經很努力了，休息一下也沒關係！";
+        }
+    },1000);
+}
+
+/* 暫停 */
+function pauseTimer() {
+    clearInterval(timerInterval);
+    running = false;
+}
+
+/* 重設 */
+function resetTimer() {
+    clearInterval(timerInterval);
+    running = false;
+
+    let minutes = Number(
+        document.getElementById("minutes").value
+    );
+
+    if(!Number.isFinite(minutes) || minutes < 1 || minutes > 180) {
+        minutes = 25;
+        document.getElementById("minutes").value = 25;
+    }
+
+    timeLeft = minutes * 60;
+    updateDisplay();
+}
+
+/* 修改時間時同步更新 */
+document.getElementById("minutes").addEventListener("change",function() {
+    if(!running) resetTimer();
+});
+
+/* ===== 隨機鼓勵小語 ===== */
+const quotes = [
+    "🌸 不用一次做到完美，每一步都算數。",
+    "☀️ 今天也要相信自己！",
+    "🌷 慢慢來，你正在成為更好的自己。",
+    "💗 休息不是偷懶，而是為了走得更遠。",
+    "📚 每一次努力都不會白費。",
+    "🌈 你比自己想像的還要努力！"
+];
+
+function randomQuote() {
+    const random = Math.floor(Math.random()*quotes.length);
+    document.getElementById("quote").textContent = quotes[random];
+}
+
+randomQuote();
+
+/* 初始化顯示 */
+updateDisplay();
+
+</script>
+
+</body>
+</html>
