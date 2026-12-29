@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -24,7 +23,7 @@
     <span>讀書充電站</span>
   </a>
 
-  <button class="menu-toggle" id="menuToggle" aria-label="開啟選單">☰</button>
+  <button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-controls="sidebar" aria-expanded="false">☰</button>
 
   <div class="top-actions">
     <span id="headerDate"></span>
@@ -188,13 +187,13 @@
       <div class="chart-card">
         <h3>最近七天讀書時數</h3>
         <p>Daily Study Hours</p>
-        <canvas id="weeklyChart"></canvas>
+        <canvas id="weeklyChart" role="img" aria-label="最近七天讀書時數長條圖"></canvas>
       </div>
 
       <div class="chart-card">
         <h3>本月各科讀書時間</h3>
         <p>Study Time by Subject</p>
-        <canvas id="subjectChart"></canvas>
+        <canvas id="subjectChart" role="img" aria-label="本月各科讀書時間圓環圖"></canvas>
       </div>
 
     </section>
