@@ -120,7 +120,7 @@ function changeTheme(theme) {
     console.error("主題儲存失敗：", error);
   }
 
-  updateThemeSelection();
+  // updateThemeSelection();
 }
 
 function updateThemeSelection() {
