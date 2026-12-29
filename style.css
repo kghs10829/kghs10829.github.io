@@ -1,4 +1,4 @@
-
+```css
 /* ========================================
    STUDY & CHILL
    Main Stylesheet
@@ -302,6 +302,55 @@ body.theme-minimal {
   background: white;
   color: #476779;
   font-weight: bold;
+}
+
+/* ===== 主題與頁面橫幅背景 ===== */
+
+body.theme-forest .page-banner[data-page="home"],
+body.theme-forest .forest-preview {
+  background-image: linear-gradient(120deg, rgba(28,65,45,.18), rgba(28,65,45,.08)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=85");
+}
+
+body.theme-school .page-banner[data-page="home"],
+body.theme-school .school-preview {
+  background-image: linear-gradient(120deg, rgba(35,88,125,.18), rgba(35,88,125,.05)), url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=85");
+}
+
+body.theme-pet .page-banner[data-page="home"],
+body.theme-pet .pet-preview {
+  background-image: linear-gradient(120deg, rgba(112,65,78,.12), rgba(112,65,78,.04)), url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1600&q=85");
+}
+
+body.theme-cafe .page-banner[data-page="home"],
+body.theme-cafe .cafe-preview {
+  background-image: linear-gradient(120deg, rgba(70,48,31,.2), rgba(70,48,31,.05)), url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=85");
+}
+
+body.theme-minimal .page-banner[data-page="home"],
+body.theme-minimal .minimal-preview {
+  background-image: linear-gradient(120deg, rgba(70,80,86,.12), rgba(70,80,86,.02)), url("https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1600&q=85");
+}
+
+/* 各功能頁橫幅使用不同情境照片；主題切換時仍保留主題色調 */
+
+.page-banner[data-page="timer"] {
+  background-image: url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85");
+}
+
+.page-banner[data-page="stats"] {
+  background-image: url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=85");
+}
+
+.page-banner[data-page="diary"] {
+  background-image: url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85");
+}
+
+.page-banner[data-page="mood"] {
+  background-image: url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=85");
+}
+
+.page-banner[data-page="settings"] {
+  background-image: url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85");
 }
 
 /* ===== 標題 ===== */
@@ -803,4 +852,18 @@ footer {
   .section-heading h2 {
     font-size: 22px;
   }
+}
+
+/* 可見焦點，方便鍵盤操作 */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--main);
+  outline-offset: 3px;
+}
+
+.chart-notice {
+  color: var(--muted);
+  padding: 14px 0;
+  line-height: 1.8;
 }
