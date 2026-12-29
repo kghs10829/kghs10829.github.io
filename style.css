@@ -1,4 +1,414 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
+:root {
+  --main: #6caed0;
+  --accent: #f5c96b;
+  --bg: #f2f8fc;
+  --card: #ffffff;
+  --text: #34495e;
+  --muted: #78909c;
+}
+
+body {
+  font-family: "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+/* 上方導覽列 */
+.topbar {
+  height: 70px;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  box-shadow: 0 2px 12px #0000000c;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--main);
+}
+
+/* 側邊選單 */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 70px;
+  width: 210px;
+  height: calc(100vh - 70px);
+  background: var(--card);
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  background: var(--main);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.sidebar button {
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+}
+
+.sidebar button:hover {
+  background: var(--bg);
+  color: var(--main);
+}
+
+/* 主要內容 */
+main {
+  margin-left: 210px;
+  padding: 30px;
+  min-height: 85vh;
+}
+
+.page {
+  display: none;
+  animation: fade 0.3s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 首頁 */
+.hero {
+  min-height: 340px;
+  border-radius: 25px;
+  background:
+    linear-gradient(90deg, #244c627d, #244c6205),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1400")
+    center/cover;
+  display: flex;
+  align-items: center;
+  padding: 40px;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.hero-content h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 15px 0;
+}
+
+.hero-content h2 {
+  margin-bottom: 15px;
+}
+
+/* 標題 */
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading > p:first-child {
+  color: var(--main);
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.section-heading h1 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+/* 卡片 */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.summary-card,
+.chart-card,
+.form-card,
+.timer-card,
+.mood-card,
+.mood-result {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px #00000008;
+}
+
+.summary-card span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.summary-card h2 {
+  margin-top: 12px;
+  color: var(--main);
+}
+
+/* 計時器 */
+.timer-card {
+  max-width: 600px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.timer-display {
+  font-size: 75px;
+  font-weight: bold;
+  color: var(--main);
+  margin: 30px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.secondary {
+  background: #91a4b1;
+}
+
+/* 表單 */
+label {
+  display: block;
+  margin: 15px 0 8px;
+  font-weight: 600;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce4e9;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-card {
+  max-width: 700px;
+  margin-bottom: 30px;
+}
+
+.form-card button,
+.mood-card button {
+  margin-top: 20px;
+}
+
+/* 圖表 */
+.chart-card {
+  margin: 25px 0;
+  color: #34495e;
+}
+
+.chart-card canvas {
+  max-height: 320px;
+  margin-top: 20px;
+}
+
+/* 日記 */
+.diary-item {
+  background: var(--card);
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 15px;
+  border-left: 5px solid var(--main);
+}
+
+.diary-item h3 {
+  margin-bottom: 10px;
+}
+
+.delete-btn {
+  background: #d98282;
+  margin-top: 12px;
+}
+
+/* 心情 */
+.mood-card {
+  max-width: 700px;
+}
+
+.mood-result {
+  margin-top: 25px;
+  max-width: 700px;
+}
+
+.mood-result h2 {
+  margin: 15px 0;
+  color: var(--main);
+}
+
+.mood-result p {
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.song-box {
+  background: var(--bg);
+  padding: 18px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+/* 主題 */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 850px;
+}
+
+.theme-option {
+  min-height: 100px;
+  font-size: 17px;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid transparent;
+}
+
+.theme-option:hover {
+  border-color: var(--main);
+}
+
+.quote {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 16px;
+  margin-top: 25px;
+  line-height: 2;
+}
+
+footer {
+  margin-left: 210px;
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+}
+
+/* 五種背景主題 */
+body.theme-forest {
+  --main: #56846b;
+  --accent: #b4cda9;
+  --bg: #edf4eb;
+  --card: #ffffff;
+  --text: #385346;
+  --muted: #758e7e;
+}
+
+body.theme-school {
+  --main: #6caed0;
+  --accent: #f5c96b;
+  --bg: #f2f8fc;
+  --card: #ffffff;
+  --text: #34495e;
+  --muted: #78909c;
+}
+
+body.theme-pet {
+  --main: #df9eae;
+  --accent: #f7d6bb;
+  --bg: #fff2f4;
+  --card: #ffffff;
+  --text: #72545d;
+  --muted: #ad8792;
+}
+
+body.theme-cafe {
+  --main: #9a7255;
+  --accent: #d9b990;
+  --bg: #f5eee5;
+  --card: #fffaf3;
+  --text: #594638;
+  --muted: #9d8876;
+}
+
+body.theme-minimal {
+  --main: #687681;
+  --accent: #c5cdd2;
+  --bg: #f3f4f4;
+  --card: #ffffff;
+  --text: #343b40;
+  --muted: #899197;
+}
+
+/* 手機版 */
+@media (max-width: 750px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+
+  .sidebar button {
+    font-size: 13px;
+    padding: 9px;
+  }
+
+  main {
+    margin-left: 0;
+    padding: 18px;
+  }
+
+  footer {
+    margin-left: 0;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timer-display {
+    font-size: 60px;
+  }
+
+  .hero {
+    padding: 25px;
+  }
+}
 /* ===== 功能頁面圖片背景 ===== */
 
 .page-visual {
