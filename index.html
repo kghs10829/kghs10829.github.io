@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study & Chill｜讀書充電站</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">🌻 Study & Chill</div>
+  <button onclick="showPage('settings')">🎨 更換主題</button>
+</header>
+
+<nav class="sidebar">
+  <button onclick="showPage('home')">🏠 首頁</button>
+  <button onclick="showPage('timer')">⏱️ 讀書計時</button>
+  <button onclick="showPage('stats')">📊 學習統計</button>
+  <button onclick="showPage('diary')">📖 讀書日記</button>
+  <button onclick="showPage('mood')">💗 心情充電站</button>
+  <button onclick="showPage('settings')">🎨 主題設定</button>
+</nav>
+
+<main>
+
+  <!-- 首頁 -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="hero-content">
+        <p>WELCOME TO YOUR STUDY SPACE</p>
+        <h1>讀書也要好好充電！☀️</h1>
+        <h2>Study & Chill 讀書充電站</h2>
+        <p>今天也要成為更好的自己。</p>
+        <button onclick="showPage('timer')">開始今天的學習 →</button>
+      </div>
+    </div>
+
+    <h2>✨ 今日學習概況</h2>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <span>今日讀書時數</span>
+        <h2 id="todayHours">0 分鐘</h2>
+      </div>
+      <div class="summary-card">
+        <span>累積讀書天數</span>
+        <h2 id="studyDays">0 天</h2>
+      </div>
+      <div class="summary-card">
+        <span>今日學習紀錄</span>
+        <h2 id="todayRecords">0 筆</h2>
+      </div>
+    </div>
+
+    <div class="quote">
+      「每一份努力，都會在未來開花結果。」🌷
+    </div>
+  </section>
+
+  <!-- 讀書計時 -->
+  <section id="timer" class="page">
+    <div class="section-heading">
+      <p>FOCUS TIME</p>
+      <h1>⏱️ 讀書計時器</h1>
+      <p>專心一點點，進步多一點點。</p>
+    </div>
+
+    <div class="timer-card">
+      <label>選擇讀書科目</label>
+      <select id="timerSubject">
+        <option>國文</option>
+        <option>英文</option>
+        <option>數學</option>
+        <option>自然</option>
+        <option>社會</option>
+        <option>其他</option>
+      </select>
+
+      <label>設定讀書時間（分鐘）</label>
+      <input type="number" id="timerMinutes" value="25" min="1" max="300">
+
+      <div class="timer-display" id="timerDisplay">25:00</div>
+
+      <div class="timer-buttons">
+        <button onclick="startTimer()">▶ 開始</button>
+        <button onclick="pauseTimer()">Ⅱ 暫停</button>
+        <button class="secondary" onclick="resetTimer()">↻ 重設</button>
+      </div>
+
+      <p id="timerStatus">準備好就開始今天的讀書任務吧！</p>
+    </div>
+
+    <div class="quote">
+      🍅 番茄鐘小提醒：讀書25分鐘，休息5分鐘。
+      <button onclick="setPomodoro()">使用番茄鐘</button>
+    </div>
+  </section>
+
+  <!-- 學習統計 -->
+  <section id="stats" class="page">
+    <div class="section-heading">
+      <p>STUDY ANALYTICS</p>
+      <h1>📊 學習數據分析</h1>
+      <p>用數據看見自己的成長。</p>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <span>今日讀書時數</span>
+        <h2 id="statToday">0 分鐘</h2>
+      </div>
+      <div class="summary-card">
+        <span>本週讀書時數</span>
+        <h2 id="statWeek">0 小時</h2>
+      </div>
+      <div class="summary-card">
+        <span>本月讀書時數</span>
+        <h2 id="statMonth">0 小時</h2>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>最近七天讀書時數</h3>
+      <canvas id="weeklyChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <h3>本月各科讀書時間</h3>
+      <canvas id="subjectChart"></canvas>
+    </div>
+  </section>
+
+  <!-- 讀書日記 -->
+  <section id="diary" class="page">
+    <div class="section-heading">
+      <p>MY STUDY JOURNAL</p>
+      <h1>📖 每日讀書紀錄</h1>
+      <p>記錄今天的努力，留下成長的足跡。</p>
+    </div>
+
+    <div class="form-card">
+      <label>日期</label>
+      <input type="date" id="diaryDate">
+
+      <label>讀書科目</label>
+      <select id="diarySubject">
+        <option>國文</option>
+        <option>英文</option>
+        <option>數學</option>
+        <option>自然</option>
+        <option>社會</option>
+        <option>其他</option>
+      </select>
+
+      <label>今天讀了什麼？</label>
+      <input type="text" id="diaryContent"
+        placeholder="例如：複習數學第二章">
+
+      <label>學習時數（分鐘）</label>
+      <input type="number" id="diaryTime" min="1"
+        placeholder="例如：60">
+
+      <label>今天的學習心得</label>
+      <textarea id="diaryNote"
+        placeholder="寫下今天的學習心得..."></textarea>
+
+      <button onclick="addDiary()">＋ 儲存紀錄</button>
+    </div>
+
+    <h2>我的學習日記</h2>
+    <div id="diaryList"></div>
+  </section>
+
+  <!-- 心情充電站 -->
+  <section id="mood" class="page">
+    <div class="section-heading">
+      <p>MOOD & MUSIC</p>
+      <h1>💗 心情充電站</h1>
+      <p>不管今天過得如何，都值得好好被鼓勵。</p>
+    </div>
+
+    <div class="mood-card">
+      <label>今天的心情如何呢？</label>
+      <textarea id="moodInput"
+        placeholder="告訴我今天發生了什麼事，或描述你的心情..."></textarea>
+
+      <button onclick="recommendMood()">送出心情 ✨</button>
+    </div>
+
+    <div id="moodResult" class="mood-result" hidden>
+      <h2>💌 給你的一段話</h2>
+      <p id="moodQuote"></p>
+
+      <h2>🎵 今日歌曲推薦</h2>
+      <div id="songInfo"></div>
+      <button id="youtubeButton">前往 YouTube 聆聽</button>
+    </div>
+  </section>
+
+  <!-- 主題設定 -->
+  <section id="settings" class="page">
+    <div class="section-heading">
+      <p>PERSONAL STYLE</p>
+      <h1>🎨 選擇你的專屬主題</h1>
+      <p>打造喜歡的讀書空間。</p>
+    </div>
+
+    <div class="theme-grid">
+      <button class="theme-option" onclick="changeTheme('forest')">
+        🌿 森林療癒風
+      </button>
+      <button class="theme-option" onclick="changeTheme('school')">
+        ☀️ 青春陽光校園風
+      </button>
+      <button class="theme-option" onclick="changeTheme('pet')">
+        🐱 可愛小寵物風
+      </button>
+      <button class="theme-option" onclick="changeTheme('cafe')">
+        ☕ 文青放鬆咖啡廳風
+      </button>
+      <button class="theme-option" onclick="changeTheme('minimal')">
+        🤍 簡約風
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>🌻 Study & Chill｜讓每一次努力都值得被記錄。</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
