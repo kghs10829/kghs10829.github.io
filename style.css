@@ -1,22 +1,24 @@
-```css
 /* ========================================
    STUDY & CHILL
-   Main Stylesheet
+   Main Stylesheet (Clean & Non-Conflicting)
 ======================================== */
 
 :root {
   --main: #6caed0;
   --main-light: #e5f3fa;
   --bg: #f2f8fc;
-  --card: #ffffff;
+  --card: rgba(255, 255, 255, 0.92);
+  --card-solid: #ffffff;
   --text: #34495e;
-  --muted: #78909c;
-  --border: #e5eaf0;
-  --shadow: 0 6px 24px rgba(35,55,75,.08);
+  --muted: #6f8596;
+  --border: #dceaf1;
+  --shadow: 0 8px 26px rgba(27, 45, 62, 0.08);
   --radius: 18px;
 }
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -25,17 +27,19 @@
 body {
   font-family: "Noto Sans TC", sans-serif;
   background-color: var(--bg);
-  background-image: linear-gradient(rgba(245, 249, 250, .66), rgba(245, 249, 250, .66)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=90");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
   background-repeat: no-repeat;
   color: var(--text);
   min-height: 100vh;
-  transition: background .3s, color .3s;
+  transition: background-image 0.35s ease, background-color 0.35s ease, color 0.25s ease;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font: inherit;
 }
 
@@ -49,82 +53,61 @@ a {
   color: inherit;
 }
 
-/* ===== 五種主題配色 ===== */
+/* ===== 五種主題色票 ===== */
 
 body.theme-forest {
-  --main: #56846b;
-  --main-light: #e1eee3;
+  --main: #4f7d64;
+  --main-light: #e2efe5;
   --bg: #edf4eb;
-  --card: #ffffff;
-  --text: #385346;
-  --muted: #758e7e;
-  --border: #dce8dd;
+  --card: rgba(255, 255, 253, 0.92);
+  --card-solid: #fffffd;
+  --text: #334d40;
+  --muted: #6d8578;
+  --border: #d9e6dc;
 }
 
 body.theme-school {
-  --main: #6caed0;
-  --main-light: #e5f3fa;
-  --bg: #f2f8fc;
-  --card: #ffffff;
-  --text: #34495e;
-  --muted: #78909c;
-  --border: #dceaf1;
+  --main: #5ea2c7;
+  --main-light: #e4f2fa;
+  --bg: #f0f7fc;
+  --card: rgba(255, 255, 255, 0.92);
+  --card-solid: #ffffff;
+  --text: #2f465c;
+  --muted: #6b8499;
+  --border: #d8e8f2;
 }
 
 body.theme-pet {
-  --main: #df9eae;
-  --main-light: #fbe8ed;
-  --bg: #fff2f4;
-  --card: #ffffff;
-  --text: #72545d;
-  --muted: #ad8792;
-  --border: #f3dce2;
+  --main: #d58b9f;
+  --main-light: #fae8ed;
+  --bg: #fff3f5;
+  --card: rgba(255, 255, 255, 0.92);
+  --card-solid: #ffffff;
+  --text: #684c55;
+  --muted: #9f7c87;
+  --border: #f0dce2;
 }
 
 body.theme-cafe {
-  --main: #9a7255;
-  --main-light: #eee1d3;
-  --bg: #f5eee5;
-  --card: #fffdf9;
-  --text: #594638;
-  --muted: #9d8876;
-  --border: #e8ddd0;
+  --main: #946c4f;
+  --main-light: #efe2d5;
+  --bg: #f6efe6;
+  --card: rgba(255, 253, 249, 0.93);
+  --card-solid: #fffdf9;
+  --text: #544134;
+  --muted: #927e6e;
+  --border: #e5d8ca;
 }
 
 body.theme-minimal {
-  --main: #687681;
-  --main-light: #e9edef;
-  --bg: #f3f4f4;
-  --card: #ffffff;
-  --text: #343b40;
-  --muted: #899197;
-  --border: #e2e5e7;
-}
-
-/* ===== 五種全螢幕主題背景 ===== */
-
-body.theme-forest {
-  background-image: linear-gradient(rgba(239, 247, 238, .58), rgba(239, 247, 238, .58)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=90");
-}
-
-body.theme-school {
-  background-image: linear-gradient(rgba(238, 247, 255, .30), rgba(238, 247, 255, .30)), url("theme-school-anime.png");
-}
-
-body.theme-school {
-  background-position: center center;
-}
-
-body.theme-pet {
-  background-image: linear-gradient(rgba(255, 241, 245, .48), rgba(255, 241, 245, .48)), url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=2200&q=90");
-}
-
-body.theme-cafe {
-  background-image: linear-gradient(rgba(250, 242, 231, .48), rgba(250, 242, 231, .48)), url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2200&q=90");
-}
-
-body.theme-minimal {
-  background-image: linear-gradient(rgba(245, 247, 248, .60), rgba(245, 247, 248, .60)), url("https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=2200&q=90");
+  --main: #5d6c78;
+  --main-light: #e8edf1;
+  --bg: #f2f4f6;
+  --card: rgba(255, 255, 255, 0.93);
+  --card-solid: #ffffff;
+  --text: #2f373d;
+  --muted: #79838c;
+  --border: #dfe4e8;
 }
 
 /* ===== 頂部導覽列 ===== */
@@ -132,6 +115,7 @@ body.theme-minimal {
 .topbar {
   height: 76px;
   background: var(--card);
+  backdrop-filter: blur(10px);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -140,10 +124,11 @@ body.theme-minimal {
   top: 0;
   z-index: 100;
   box-shadow: var(--shadow);
+  border-bottom: 1px solid var(--border);
 }
 
 .logo {
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 800;
   color: var(--main);
 }
@@ -158,24 +143,23 @@ body.theme-minimal {
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 14px;
   color: var(--muted);
   font-size: 13px;
 }
 
-.small-button {
+.small-button,
+.menu-toggle {
   background: var(--main);
-  color: white;
+  color: #fff;
   padding: 10px 16px;
   border-radius: 10px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .menu-toggle {
   display: none;
-  background: var(--main);
-  color: white;
   padding: 9px 13px;
-  border-radius: 9px;
 }
 
 /* ===== 整體排版 ===== */
@@ -186,10 +170,11 @@ body.theme-minimal {
 }
 
 .sidebar {
-  width: 225px;
-  min-width: 225px;
+  width: 228px;
+  min-width: 228px;
   background: var(--card);
-  padding: 25px 15px;
+  backdrop-filter: blur(10px);
+  padding: 24px 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -201,53 +186,50 @@ body.theme-minimal {
   color: var(--muted);
   font-size: 11px;
   letter-spacing: 2px;
-  font-weight: bold;
-  margin: 5px 10px 12px;
+  font-weight: 700;
+  margin: 4px 10px 10px;
 }
 
 .nav-btn {
   text-align: left;
-  padding: 14px;
+  padding: 13px 14px;
   background: transparent;
   color: var(--text);
   border-radius: 12px;
-  transition: .25s;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-btn:hover,
 .nav-btn.active {
   background: var(--main-light);
   color: var(--main);
-}
-
-.nav-btn.active {
   font-weight: 700;
 }
 
 .sidebar-note {
   margin-top: auto;
-  padding: 18px 13px;
+  padding: 16px 13px;
   background: var(--main-light);
   border-radius: 14px;
-  line-height: 1.8;
+  line-height: 1.75;
 }
 
 .sidebar-note span {
   font-size: 10px;
-  font-weight: bold;
+  font-weight: 700;
   letter-spacing: 1px;
   color: var(--main);
 }
 
 .sidebar-note p {
   font-size: 12px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .main-content {
   flex: 1;
   min-width: 0;
-  padding: 30px;
+  padding: 28px;
 }
 
 /* ===== 頁面切換 ===== */
@@ -255,7 +237,7 @@ body.theme-minimal {
 .page {
   display: none;
   min-height: 75vh;
-  animation: pageIn .35s ease;
+  animation: pageIn 0.3s ease;
 }
 
 .page.active {
@@ -273,52 +255,47 @@ body.theme-minimal {
   }
 }
 
-/* ===== 每個頁面的專屬圖片 ===== */
+/* ===== 橫幅 ===== */
 
 .page-banner {
-  min-height: 285px;
+  min-height: 270px;
   width: 100%;
-  border-radius: 23px;
+  border-radius: 22px;
   overflow: hidden;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
-  padding: 38px;
+  padding: 36px;
   position: relative;
   isolation: isolate;
   box-shadow: var(--shadow);
-  margin-bottom: 35px;
+  margin-bottom: 32px;
 }
 
 .page-banner::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(15,30,35,.65),
-    rgba(15,30,35,.08)
-  );
+  background: linear-gradient(90deg, rgba(16, 31, 41, 0.56), rgba(16, 31, 41, 0.14));
   z-index: -1;
 }
 
 .banner-content {
-  color: white;
+  color: #fff;
   max-width: 650px;
 }
 
 .banner-content > span {
   font-size: 12px;
   letter-spacing: 3px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .banner-content h1 {
-  font-size: clamp(26px, 3.5vw, 40px);
-  line-height: 1.4;
-  margin: 15px 0;
+  font-size: clamp(26px, 3.5vw, 38px);
+  line-height: 1.38;
+  margin: 14px 0;
 }
 
 .banner-content p {
@@ -327,60 +304,48 @@ body.theme-minimal {
 }
 
 .banner-button {
-  margin-top: 20px;
+  margin-top: 18px;
   padding: 12px 20px;
   border-radius: 10px;
-  background: white;
-  color: #476779;
-  font-weight: bold;
+  background: #fff;
+  color: var(--text);
+  font-weight: 700;
 }
 
-/* ===== 主題縮圖：五張圖片同時顯示 ===== */
+/* ===== 主題縮圖 ===== */
 
 .forest-preview {
-  background-image: url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85");
+  background-image: url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85");
 }
 
 .school-preview {
   background-image: url("theme-school-anime.png");
-  background-position: center 54%;
+  background-position: center 48%;
 }
 
 .pet-preview {
-  background-image: url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=85");
+  background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85");
 }
 
 .cafe-preview {
-  background-image: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85");
+  background-image: url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85");
 }
 
 .minimal-preview {
-  background-image: url("https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=85");
+  background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85");
 }
 
-/* 功能頁橫幅保留標題區，但背景改由整個頁面主題承接 */
-
-.page-banner {
-  background-image: none !important;
-  background-color: rgba(255, 255, 255, .20);
-  backdrop-filter: blur(2px);
-}
-
-.page-banner::before {
-  background: linear-gradient(90deg, rgba(18, 35, 43, .48), rgba(18, 35, 43, .08));
-}
-
-/* ===== 標題 ===== */
+/* ===== 標題與按鈕 ===== */
 
 .section-heading {
-  margin-bottom: 23px;
+  margin-bottom: 22px;
 }
 
 .section-heading > span {
   color: var(--main);
   font-size: 11px;
   letter-spacing: 2px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .section-heading h2 {
@@ -394,42 +359,38 @@ body.theme-minimal {
   line-height: 1.8;
 }
 
-/* ===== 按鈕 ===== */
-
-.main-content button:not(.theme-option) {
-  transition: .2s;
+.main-content button:not(.theme-option),
+.small-button {
+  background-color: var(--main);
+  color: #fff;
+  padding: 12px 19px;
+  border-radius: 10px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .main-content button:hover,
 .small-button:hover {
-  opacity: .85;
+  opacity: 0.9;
   transform: translateY(-2px);
 }
 
-.main-content button:not(.theme-option),
-.small-button {
-  background-color: var(--main);
-  color: white;
-  padding: 12px 19px;
-  border-radius: 10px;
-}
-
 .main-content .secondary-button {
-  background: #91a4b1 !important;
+  background: #8a9fad;
 }
 
-.main-content .light-button {
-  background: var(--main-light) !important;
-  color: var(--text) !important;
+.main-content .light-button,
+.main-content .pomodoro-button {
+  background: var(--main-light);
+  color: var(--text);
 }
 
 .main-content .pomodoro-button {
-  margin-top: 20px;
-  background: var(--main-light) !important;
-  color: var(--main) !important;
+  margin-top: 18px;
+  color: var(--main);
+  font-weight: 700;
 }
 
-/* ===== 數據卡片 ===== */
+/* ===== 數據與內容卡片 ===== */
 
 .summary-grid {
   display: grid;
@@ -438,8 +399,11 @@ body.theme-minimal {
   margin: 22px 0;
 }
 
-.summary-card {
+.summary-card,
+.content-card,
+.chart-card {
   background: var(--card);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 23px;
@@ -456,15 +420,13 @@ body.theme-minimal {
   display: block;
   font-size: 26px;
   color: var(--main);
-  margin: 13px 0 7px;
+  margin: 12px 0 6px;
 }
 
 .summary-card small {
   color: var(--muted);
   font-size: 11px;
 }
-
-/* ===== 首頁內容 ===== */
 
 .home-bottom {
   display: grid;
@@ -474,10 +436,6 @@ body.theme-minimal {
 }
 
 .content-card {
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 23px;
-  box-shadow: var(--shadow);
   line-height: 1.9;
 }
 
@@ -497,23 +455,25 @@ body.theme-minimal {
   max-width: 650px;
   margin: 20px auto;
   background: var(--card);
-  border-radius: 23px;
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
   padding: 30px;
   box-shadow: var(--shadow);
   text-align: center;
 }
 
 .timer-display {
-  font-size: clamp(55px, 10vw, 82px);
+  font-size: clamp(54px, 10vw, 80px);
   color: var(--main);
   font-weight: 800;
-  margin: 30px 0 15px;
+  margin: 28px 0 14px;
   font-variant-numeric: tabular-nums;
 }
 
 .timer-status {
   color: var(--muted);
-  margin: 15px 0 23px;
+  margin: 14px 0 22px;
   font-size: 14px;
 }
 
@@ -531,24 +491,30 @@ body.theme-minimal {
   line-height: 1.8;
 }
 
-/* ===== 表單 ===== */
+/* ===== 表單與日記 ===== */
 
 .form-card,
-.mood-card {
+.mood-card,
+.mood-result {
   background: var(--card);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 27px;
   max-width: 750px;
   box-shadow: var(--shadow);
-  margin-bottom: 30px;
+  margin-bottom: 28px;
 }
 
 label {
   display: block;
   font-size: 14px;
   font-weight: 600;
-  margin: 17px 0 8px;
+  margin: 16px 0 8px;
+}
+
+label:first-child {
+  margin-top: 0;
 }
 
 input,
@@ -558,7 +524,7 @@ textarea {
   padding: 13px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: var(--card);
+  background: var(--card-solid);
   color: var(--text);
   font-size: 15px;
   outline: none;
@@ -580,13 +546,11 @@ textarea {
   margin-top: 20px;
 }
 
-/* ===== 日記 ===== */
-
 .journal-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 25px 0 15px;
+  margin: 24px 0 14px;
 }
 
 .journal-heading span {
@@ -600,36 +564,31 @@ textarea {
   border-left: 5px solid var(--main);
   border-radius: 14px;
   padding: 20px;
-  margin: 15px 0;
+  margin: 14px 0;
   box-shadow: var(--shadow);
 }
 
 .diary-item h3 {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   overflow-wrap: anywhere;
 }
 
 .diary-item p {
   font-size: 14px;
-  line-height: 1.9;
-  margin: 5px 0;
+  line-height: 1.85;
+  margin: 4px 0;
   overflow-wrap: anywhere;
 }
 
 .diary-item .delete-btn {
   margin-top: 12px;
-  background: #d98282 !important;
+  background: #d98282;
 }
 
 /* ===== 統計圖表 ===== */
 
 .chart-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  padding: 25px;
-  border-radius: var(--radius);
   margin: 22px 0;
-  box-shadow: var(--shadow);
 }
 
 .chart-card h3 {
@@ -648,16 +607,13 @@ textarea {
   max-height: 320px;
 }
 
-/* ===== 心情推薦 ===== */
-
-.mood-result {
-  max-width: 750px;
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 27px;
-  margin: 25px 0;
-  box-shadow: var(--shadow);
+.chart-notice {
+  color: var(--muted);
+  padding: 14px 0;
+  line-height: 1.8;
 }
+
+/* ===== 心情推薦 ===== */
 
 .mood-result[hidden] {
   display: none;
@@ -665,38 +621,37 @@ textarea {
 
 .result-heading {
   color: var(--main);
-  font-weight: bold;
+  font-weight: 700;
   font-size: 19px;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .mood-result h3 {
-  margin: 18px 0 12px;
+  margin: 16px 0 10px;
   color: var(--main);
 }
 
-#moodQuote {
-  line-height: 2;
-  padding: 18px;
-  background: var(--main-light);
-  border-radius: 12px;
-}
-
+#moodQuote,
 .song-box {
-  padding: 17px;
-  border-radius: 12px;
+  line-height: 1.9;
+  padding: 16px 18px;
   background: var(--main-light);
-  margin: 12px 0;
-  line-height: 1.8;
+  border-radius: 12px;
+  margin: 10px 0;
 }
 
 .youtube-link {
   display: inline-block;
   background: #d94b4b;
-  color: white;
+  color: #fff;
   padding: 12px 18px;
   border-radius: 10px;
-  margin-top: 10px;
+  margin-top: 12px;
+}
+
+.youtube-link[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 /* ===== 主題選擇 ===== */
@@ -711,17 +666,15 @@ textarea {
 
 .theme-option {
   display: block;
-  text-align: left;
   overflow: hidden;
   min-width: 0;
   border-radius: 17px;
   background: var(--card);
-  color: var(--text);
   border: 2px solid transparent;
   box-shadow: var(--shadow);
   padding: 0;
   aspect-ratio: 4 / 3;
-  transition: transform .2s, border-color .2s, box-shadow .2s;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .theme-option:hover {
@@ -731,14 +684,14 @@ textarea {
 
 .theme-option.selected {
   border-color: var(--main);
-  outline: 2px solid var(--main-light);
+  outline: 3px solid var(--main-light);
 }
 
 .theme-preview {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 150px;
+  min-height: 140px;
   background-size: cover;
   background-position: center;
 }
@@ -747,7 +700,7 @@ textarea {
 
 footer {
   text-align: center;
-  padding: 25px;
+  padding: 24px;
   color: var(--muted);
   font-size: 12px;
 }
@@ -758,19 +711,21 @@ footer {
   }
 }
 
-/* ===== 手機版 ===== */
-
-@media(max-width: 900px) {
+@media (max-width: 900px) {
   .main-content {
     padding: 20px;
   }
 
   .summary-grid {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media(max-width: 700px) {
+@media (max-width: 700px) {
+  body {
+    background-attachment: scroll;
+  }
+
   .topbar {
     height: 68px;
     padding: 0 15px;
@@ -818,24 +773,17 @@ footer {
   }
 
   .page-banner {
-    min-height: 220px;
+    min-height: 215px;
     padding: 22px;
     border-radius: 17px;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
   }
 
   .banner-content h1 {
-    font-size: 25px;
+    font-size: 24px;
   }
 
-  .banner-content p {
-    font-size: 13px;
-  }
-
-  .summary-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .summary-grid,
   .home-bottom {
     grid-template-columns: 1fr;
   }
@@ -847,12 +795,13 @@ footer {
 
   .timer-card,
   .form-card,
-  .mood-card {
+  .mood-card,
+  .mood-result {
     padding: 20px;
   }
 
   .timer-display {
-    font-size: 58px;
+    font-size: 56px;
   }
 
   .timer-buttons button {
@@ -863,113 +812,10 @@ footer {
   .chart-card {
     padding: 15px;
   }
-
-  .theme-preview {
-    min-height: 120px;
-  }
-
-  .section-heading h2 {
-    font-size: 22px;
-  }
 }
-
-/* 可見焦點，方便鍵盤操作 */
 
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid var(--main);
   outline-offset: 3px;
-}
-
-.chart-notice {
-  color: var(--muted);
-  padding: 14px 0;
-  line-height: 1.8;
-}
-
-/* ===== 主題與功能頁的輕量動漫場景變化 ===== */
-
-body {
-  background-size: cover, cover;
-  background-position: center, center;
-  background-attachment: fixed;
-}
-
-/* 五個主題各自使用不同的色彩氣氛，避免整站看起來同一張圖。 */
-
-body.theme-forest {
-  background-image: linear-gradient(135deg, rgba(231,245,228,.78), rgba(190,218,195,.48)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=85");
-}
-
-body.theme-school {
-  background-image: linear-gradient(135deg, rgba(226,242,255,.40), rgba(255,245,225,.28)), url("theme-school-anime.png");
-}
-
-body.theme-pet {
-  background-image: linear-gradient(135deg, rgba(255,238,244,.70), rgba(255,220,229,.48)), url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=2200&q=85");
-}
-
-body.theme-cafe {
-  background-image: linear-gradient(135deg, rgba(250,238,220,.72), rgba(223,202,178,.48)), url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2200&q=85");
-}
-
-body.theme-minimal {
-  background-image: linear-gradient(135deg, rgba(239,244,247,.82), rgba(207,219,227,.58)), url("https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=2200&q=85");
-}
-
-/* 每個功能頁再加不同柔和色調；校園主題保留運動漫畫場景的清爽感。 */
-
-body[data-active-page="home"].theme-school {
-  background-position: center 45%;
-}
-
-body[data-active-page="timer"].theme-school {
-  background-position: 58% 50%;
-}
-
-body[data-active-page="stats"].theme-school {
-  background-position: 42% 58%;
-}
-
-body[data-active-page="diary"].theme-school {
-  background-position: 50% 35%;
-}
-
-body[data-active-page="mood"].theme-school {
-  background-position: 65% 55%;
-}
-
-body[data-active-page="settings"].theme-school {
-  background-position: 35% 50%;
-}
-
-body[data-active-page="timer"] .page-banner {
-  background-color: rgba(224,241,255,.24);
-}
-
-body[data-active-page="stats"] .page-banner {
-  background-color: rgba(226,245,232,.25);
-}
-
-body[data-active-page="diary"] .page-banner {
-  background-color: rgba(255,238,224,.25);
-}
-
-body[data-active-page="mood"] .page-banner {
-  background-color: rgba(255,230,239,.25);
-}
-
-body[data-active-page="settings"] .page-banner {
-  background-color: rgba(238,233,255,.25);
-}
-
-.theme-preview {
-  background-size: cover;
-  background-position: center;
-}
-
-@media (max-width: 700px) {
-  body {
-    background-attachment: scroll;
-  }
 }
