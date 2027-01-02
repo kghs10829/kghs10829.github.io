@@ -1,3 +1,4 @@
+```css
 /* ========================================
    STUDY & CHILL
    Main Stylesheet
@@ -101,18 +102,27 @@ body.theme-minimal {
 }
 
 /* ===== 五種全螢幕主題背景 ===== */
+
 body.theme-forest {
   background-image: linear-gradient(rgba(239, 247, 238, .58), rgba(239, 247, 238, .58)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=90");
 }
+
 body.theme-school {
-  background-image: linear-gradient(rgba(238, 247, 255, .42), rgba(238, 247, 255, .42)), url("theme-school-anime.png");
+  background-image: linear-gradient(rgba(238, 247, 255, .30), rgba(238, 247, 255, .30)), url("theme-school-anime.png");
 }
+
+body.theme-school {
+  background-position: center center;
+}
+
 body.theme-pet {
   background-image: linear-gradient(rgba(255, 241, 245, .48), rgba(255, 241, 245, .48)), url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=2200&q=90");
 }
+
 body.theme-cafe {
   background-image: linear-gradient(rgba(250, 242, 231, .48), rgba(250, 242, 231, .48)), url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2200&q=90");
 }
+
 body.theme-minimal {
   background-image: linear-gradient(rgba(245, 247, 248, .60), rgba(245, 247, 248, .60)), url("https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=2200&q=90");
 }
@@ -325,20 +335,37 @@ body.theme-minimal {
   font-weight: bold;
 }
 
-
 /* ===== 主題縮圖：五張圖片同時顯示 ===== */
-.forest-preview { background-image: url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85"); }
-.school-preview { background-image: url("theme-school-anime.png"); }
-.pet-preview { background-image: url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=85"); }
-.cafe-preview { background-image: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"); }
-.minimal-preview { background-image: url("https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=85"); }
+
+.forest-preview {
+  background-image: url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85");
+}
+
+.school-preview {
+  background-image: url("theme-school-anime.png");
+  background-position: center 54%;
+}
+
+.pet-preview {
+  background-image: url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=85");
+}
+
+.cafe-preview {
+  background-image: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85");
+}
+
+.minimal-preview {
+  background-image: url("https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=85");
+}
 
 /* 功能頁橫幅保留標題區，但背景改由整個頁面主題承接 */
+
 .page-banner {
   background-image: none !important;
   background-color: rgba(255, 255, 255, .20);
   backdrop-filter: blur(2px);
 }
+
 .page-banner::before {
   background: linear-gradient(90deg, rgba(18, 35, 43, .48), rgba(18, 35, 43, .08));
 }
@@ -716,7 +743,6 @@ textarea {
   background-position: center;
 }
 
-
 /* ===== 頁尾 ===== */
 
 footer {
@@ -726,9 +752,10 @@ footer {
   font-size: 12px;
 }
 
-
 @media (max-width: 1100px) {
-  .theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .theme-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* ===== 手機版 ===== */
@@ -847,12 +874,102 @@ footer {
 }
 
 /* 可見焦點，方便鍵盤操作 */
-button:focus-visible, a:focus-visible {
+
+button:focus-visible,
+a:focus-visible {
   outline: 3px solid var(--main);
   outline-offset: 3px;
 }
+
 .chart-notice {
   color: var(--muted);
   padding: 14px 0;
   line-height: 1.8;
+}
+
+/* ===== 主題與功能頁的輕量動漫場景變化 ===== */
+
+body {
+  background-size: cover, cover;
+  background-position: center, center;
+  background-attachment: fixed;
+}
+
+/* 五個主題各自使用不同的色彩氣氛，避免整站看起來同一張圖。 */
+
+body.theme-forest {
+  background-image: linear-gradient(135deg, rgba(231,245,228,.78), rgba(190,218,195,.48)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=85");
+}
+
+body.theme-school {
+  background-image: linear-gradient(135deg, rgba(226,242,255,.40), rgba(255,245,225,.28)), url("theme-school-anime.png");
+}
+
+body.theme-pet {
+  background-image: linear-gradient(135deg, rgba(255,238,244,.70), rgba(255,220,229,.48)), url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=2200&q=85");
+}
+
+body.theme-cafe {
+  background-image: linear-gradient(135deg, rgba(250,238,220,.72), rgba(223,202,178,.48)), url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2200&q=85");
+}
+
+body.theme-minimal {
+  background-image: linear-gradient(135deg, rgba(239,244,247,.82), rgba(207,219,227,.58)), url("https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=2200&q=85");
+}
+
+/* 每個功能頁再加不同柔和色調；校園主題保留運動漫畫場景的清爽感。 */
+
+body[data-active-page="home"].theme-school {
+  background-position: center 45%;
+}
+
+body[data-active-page="timer"].theme-school {
+  background-position: 58% 50%;
+}
+
+body[data-active-page="stats"].theme-school {
+  background-position: 42% 58%;
+}
+
+body[data-active-page="diary"].theme-school {
+  background-position: 50% 35%;
+}
+
+body[data-active-page="mood"].theme-school {
+  background-position: 65% 55%;
+}
+
+body[data-active-page="settings"].theme-school {
+  background-position: 35% 50%;
+}
+
+body[data-active-page="timer"] .page-banner {
+  background-color: rgba(224,241,255,.24);
+}
+
+body[data-active-page="stats"] .page-banner {
+  background-color: rgba(226,245,232,.25);
+}
+
+body[data-active-page="diary"] .page-banner {
+  background-color: rgba(255,238,224,.25);
+}
+
+body[data-active-page="mood"] .page-banner {
+  background-color: rgba(255,230,239,.25);
+}
+
+body[data-active-page="settings"] .page-banner {
+  background-color: rgba(238,233,255,.25);
+}
+
+.theme-preview {
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 700px) {
+  body {
+    background-attachment: scroll;
+  }
 }
