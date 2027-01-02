@@ -24,7 +24,7 @@
 body {
   font-family: "Noto Sans TC", sans-serif;
   background-color: var(--bg);
-  background-image: linear-gradient(rgba(245, 249, 250, .66), rgba(245, 249, 250, .66)), url("images/01.jpg");
+  background-image: linear-gradient(rgba(245, 249, 250, .66), rgba(245, 249, 250, .66)), url("01.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -103,11 +103,11 @@ body.theme-minimal {
 /* ===== 五種全螢幕主題背景 ===== */
 
 body.theme-forest {
-  background-image: linear-gradient(rgba(239, 247, 238, .58), rgba(239, 247, 238, .58)), url("images/01.jpg");
+  background-image: linear-gradient(rgba(239, 247, 238, .58), rgba(239, 247, 238, .58)), url("01.jpg");
 }
 
 body.theme-school {
-  background-image: linear-gradient(rgba(238, 247, 255, .30), rgba(238, 247, 255, .30)), url("images/02.jpg");
+  background-image: linear-gradient(rgba(238, 247, 255, .30), rgba(238, 247, 255, .30)), url("02.jpg");
 }
 
 body.theme-school {
@@ -115,15 +115,15 @@ body.theme-school {
 }
 
 body.theme-pet {
-  background-image: linear-gradient(rgba(255, 241, 245, .48), rgba(255, 241, 245, .48)), url("images/03.jpg");
+  background-image: linear-gradient(rgba(255, 241, 245, .48), rgba(255, 241, 245, .48)), url("03.jpg");
 }
 
 body.theme-cafe {
-  background-image: linear-gradient(rgba(250, 242, 231, .48), rgba(250, 242, 231, .48)), url("images/04.jpg");
+  background-image: linear-gradient(rgba(250, 242, 231, .48), rgba(250, 242, 231, .48)), url("04.jpg");
 }
 
 body.theme-minimal {
-  background-image: linear-gradient(rgba(245, 247, 248, .60), rgba(245, 247, 248, .60)), url("images/05.jpg");
+  background-image: linear-gradient(rgba(245, 247, 248, .60), rgba(245, 247, 248, .60)), url("05.jpg");
 }
 
 /* ===== 頂部導覽列 ===== */
@@ -337,24 +337,24 @@ body.theme-minimal {
 /* ===== 主題縮圖：五張圖片同時顯示 ===== */
 
 .forest-preview {
-  background-image: url("images/01.jpg");
+  background-image: url("01.jpg");
 }
 
 .school-preview {
-  background-image: url("images/02.jpg");
+  background-image: url("02.jpg");
   background-position: center 54%;
 }
 
 .pet-preview {
-  background-image: url("images/03.jpg");
+  background-image: url("03.jpg");
 }
 
 .cafe-preview {
-  background-image: url("images/04.jpg");
+  background-image: url("04.jpg");
 }
 
 .minimal-preview {
-  background-image: url("images/05.jpg");
+  background-image: url("05.jpg");
 }
 
 /* 功能頁橫幅保留標題區，但背景改由整個頁面主題承接 */
@@ -897,23 +897,23 @@ body {
 /* 五個主題各自使用不同的色彩氣氛，避免整站看起來同一張圖。 */
 
 body.theme-forest {
-  background-image: linear-gradient(135deg, rgba(231,245,228,.78), rgba(190,218,195,.48)), url("images/01.jpg");
+  background-image: linear-gradient(135deg, rgba(231,245,228,.78), rgba(190,218,195,.48)), url("01.jpg");
 }
 
 body.theme-school {
-  background-image: linear-gradient(135deg, rgba(226,242,255,.40), rgba(255,245,225,.28)), url("images/02.jpg");
+  background-image: linear-gradient(135deg, rgba(226,242,255,.40), rgba(255,245,225,.28)), url("02.jpg");
 }
 
 body.theme-pet {
-  background-image: linear-gradient(135deg, rgba(255,238,244,.70), rgba(255,220,229,.48)), url("images/03.jpg");
+  background-image: linear-gradient(135deg, rgba(255,238,244,.70), rgba(255,220,229,.48)), url("03.jpg");
 }
 
 body.theme-cafe {
-  background-image: linear-gradient(135deg, rgba(250,238,220,.72), rgba(223,202,178,.48)), url("images/04.jpg");
+  background-image: linear-gradient(135deg, rgba(250,238,220,.72), rgba(223,202,178,.48)), url("04.jpg");
 }
 
 body.theme-minimal {
-  background-image: linear-gradient(135deg, rgba(239,244,247,.42), rgba(207,219,227,.22)), url("images/05.jpg");
+  background-image: linear-gradient(135deg, rgba(239,244,247,.42), rgba(207,219,227,.22)), url("05.jpg");
 }
 
 /* 每個功能頁再加不同柔和色調；校園主題保留運動漫畫場景的清爽感。 */
@@ -998,39 +998,93 @@ footer {
   color: #476779;
 }
 
-/* ===== 各主題、各功能頁背景（網路圖片失敗時顯示本機圖片） ===== */
-body.theme-forest { --veil: rgba(239,247,238,.40); --photo: url("https://images.pexels.com/photos/12466700/pexels-photo-12466700.jpeg?auto=compress&cs=tinysrgb&w=1920"); --local: url("images/01.jpg"); }
-body.theme-forest[data-active-page="timer"] { --photo: url("https://images.pexels.com/photos/6001095/pexels-photo-6001095.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
-body.theme-forest[data-active-page="stats"] { --photo: url("https://images.pexels.com/photos/35489776/pexels-photo-35489776/free-photo-of-autumn-sunlight-in-foggy-german-forest-path.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
-body.theme-forest[data-active-page="diary"] { --photo: url("https://images.pexels.com/photos/217114/pexels-photo-217114.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
-body.theme-forest[data-active-page="mood"] { --photo: url("https://images.pexels.com/photos/20618007/pexels-photo-20618007/free-photo-of-dirt-road-in-evergreen-forest-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
-.forest-preview { background-image: url("https://images.pexels.com/photos/12466700/pexels-photo-12466700.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("images/01.jpg"); }
-body.theme-school { --veil: rgba(235,245,255,.40); --photo: url("https://cdn.pixabay.com/photo/2022/05/04/22/45/fantasy-7174907_1280.jpg"); --local: url("images/02.jpg"); }
-body.theme-school[data-active-page="timer"] { --photo: url("https://cdn.pixabay.com/photo/2017/01/12/00/47/sky-1973378_1280.jpg"); }
-body.theme-school[data-active-page="stats"] { --photo: url("https://cdn.pixabay.com/photo/2018/07/03/07/11/sky-3513221_1280.jpg"); }
-body.theme-school[data-active-page="diary"] { --photo: url("https://cdn.pixabay.com/photo/2017/02/22/15/47/water-2089745_1280.jpg"); }
-body.theme-school[data-active-page="mood"] { --photo: url("https://cdn.pixabay.com/photo/2024/08/17/10/25/ai-generated-8975563_1280.jpg"); }
-.school-preview { background-image: url("https://cdn.pixabay.com/photo/2022/05/04/22/45/fantasy-7174907_1280.jpg"), url("images/02.jpg"); }
-body.theme-pet { --veil: rgba(255,241,245,.40); --photo: url("https://cdn.pixabay.com/photo/2015/02/05/12/35/dog-624952_1280.jpg"); --local: url("images/03.jpg"); }
-body.theme-pet[data-active-page="timer"] { --photo: url("https://cdn.pixabay.com/photo/2017/08/07/18/57/dog-2606759_1280.jpg"); }
-body.theme-pet[data-active-page="stats"] { --photo: url("https://cdn.pixabay.com/photo/2017/06/27/00/47/dog-2445790_640.jpg"); }
-body.theme-pet[data-active-page="diary"] { --photo: url("https://cdn.pixabay.com/photo/2022/05/04/15/42/dog-7174266_640.jpg"); }
-body.theme-pet[data-active-page="mood"] { --photo: url("https://cdn.pixabay.com/photo/2015/11/16/14/43/cat-1045782_640.jpg"); }
-.pet-preview { background-image: url("https://cdn.pixabay.com/photo/2015/02/05/12/35/dog-624952_1280.jpg"), url("images/03.jpg"); }
-body.theme-cafe { --veil: rgba(250,242,231,.40); --photo: url("https://images.pexels.com/photos/32991187/pexels-photo-32991187/free-photo-of-rustic-cafe-interior-with-wooden-decor-and-plants.jpeg?auto=compress&cs=tinysrgb&w=1920"); --local: url("images/04.jpg"); }
-body.theme-cafe[data-active-page="timer"] { --photo: url("https://images.pexels.com/photos/5018374/pexels-photo-5018374.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
-body.theme-cafe[data-active-page="stats"] { --photo: url("https://images.pexels.com/photos/1581554/pexels-photo-1581554.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
-body.theme-cafe[data-active-page="diary"] { --photo: url("https://images.pexels.com/photos/1675666/pexels-photo-1675666.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
-body.theme-cafe[data-active-page="mood"] { --photo: url("https://images.pexels.com/photos/4450335/pexels-photo-4450335.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
-.cafe-preview { background-image: url("https://images.pexels.com/photos/32991187/pexels-photo-32991187/free-photo-of-rustic-cafe-interior-with-wooden-decor-and-plants.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("images/04.jpg"); }
-body.theme-minimal { --veil: rgba(245,247,248,.40); --photo: url("images/minimal-home.jpg"); --local: url("images/05.jpg"); }
-body.theme-minimal[data-active-page="timer"] { --photo: url("images/minimal-timer.jpg"); }
-body.theme-minimal[data-active-page="stats"] { --photo: url("images/minimal-stats.jpg"); }
-body.theme-minimal[data-active-page="diary"] { --photo: url("images/minimal-diary.jpg"); }
-body.theme-minimal[data-active-page="mood"] { --photo: url("images/minimal-mood.jpg"); }
-.minimal-preview { background-image: url("images/minimal-home.jpg"), url("images/05.jpg"); }
-body[class], body[class][data-active-page] {
-  background-image: linear-gradient(var(--veil), var(--veil)), var(--photo), var(--local);
-  background-size: cover;
-  background-position: center;
-}
+/* ===== 主題背景：所有功能頁的整頁底圖與橫幅 ===== */
+body.theme-forest { background-image: linear-gradient(rgba(231,245,228,0.38), rgba(231,245,228,0.38)), url("01.jpg"); }
+body.theme-forest .page-banner { background-image: url("01.jpg") !important; }
+body.theme-forest #home .page-banner { background-position: center 45%; }
+body.theme-forest #timer .page-banner { background-position: center 25%; }
+body.theme-forest #stats .page-banner { background-position: center 65%; }
+body.theme-forest #diary .page-banner { background-position: center 80%; }
+body.theme-forest #mood .page-banner { background-position: center 35%; }
+body.theme-forest #settings .page-banner { background-position: center 55%; }
+body.theme-school { background-image: linear-gradient(rgba(236,246,255,0.38), rgba(236,246,255,0.38)), url("02.jpg"); }
+body.theme-school .page-banner { background-image: url("02.jpg") !important; }
+body.theme-school #home .page-banner { background-position: center 18%; }
+body.theme-school #timer .page-banner { background-position: center 10%; }
+body.theme-school #stats .page-banner { background-position: center 40%; }
+body.theme-school #diary .page-banner { background-position: center 26%; }
+body.theme-school #mood .page-banner { background-position: center 33%; }
+body.theme-school #settings .page-banner { background-position: center 22%; }
+body.theme-pet { background-image: linear-gradient(rgba(255,240,245,0.38), rgba(255,240,245,0.38)), url("03.jpg"); }
+body.theme-pet .page-banner { background-image: url("03-banner.jpg") !important; }
+body.theme-pet #home .page-banner { background-position: center 15%; }
+body.theme-pet #timer .page-banner { background-position: center 10%; }
+body.theme-pet #stats .page-banner { background-position: center 40%; }
+body.theme-pet #diary .page-banner { background-position: center 22%; }
+body.theme-pet #mood .page-banner { background-position: center 50%; }
+body.theme-pet #settings .page-banner { background-position: center 35%; }
+body.theme-cafe { background-image: linear-gradient(rgba(250,240,225,0.38), rgba(250,240,225,0.38)), url("04.jpg"); }
+body.theme-cafe .page-banner { background-image: url("04.jpg") !important; }
+body.theme-cafe #home .page-banner { background-position: center 45%; }
+body.theme-cafe #timer .page-banner { background-position: center 25%; }
+body.theme-cafe #stats .page-banner { background-position: center 62%; }
+body.theme-cafe #diary .page-banner { background-position: center 75%; }
+body.theme-cafe #mood .page-banner { background-position: center 55%; }
+body.theme-cafe #settings .page-banner { background-position: center 35%; }
+body.theme-minimal { background-image: linear-gradient(rgba(245,247,248,0.25), rgba(245,247,248,0.25)), url("05.jpg"); }
+body.theme-minimal .page-banner { background-image: url("05.jpg") !important; }
+body.theme-minimal #home .page-banner { background-position: center 5%; }
+body.theme-minimal #timer .page-banner { background-position: center 28%; }
+body.theme-minimal #stats .page-banner { background-position: center 48%; }
+body.theme-minimal #diary .page-banner { background-position: center 66%; }
+body.theme-minimal #mood .page-banner { background-position: center 90%; }
+body.theme-minimal #settings .page-banner { background-position: center 40%; }
+.page-banner { backdrop-filter: none; }
+.page-banner::before { background: linear-gradient(90deg, rgba(12,25,32,.68), rgba(12,25,32,.30) 55%, rgba(12,25,32,0)); }
+.banner-content { text-shadow: 0 1px 6px rgba(0,0,0,.55); }
+.banner-button { text-shadow: none; }
+.theme-option { aspect-ratio: auto; text-align: center; }
+.theme-preview { height: 140px; }
+.theme-name { display: block; padding: 10px 6px; font-size: 13px; font-weight: 700; }
+
+/* ===== 各功能頁使用同風格的不同圖片（網路圖片載入失敗時顯示主題原圖） ===== */
+body.theme-forest[data-active-page="timer"] { background-image: linear-gradient(rgba(231,245,228,0.35), rgba(231,245,228,0.35)), url("https://images.pexels.com/photos/12466700/pexels-photo-12466700.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("01.jpg"); background-position: center; }
+body.theme-forest[data-active-page="timer"] #timer .page-banner { background-image: url("https://images.pexels.com/photos/12466700/pexels-photo-12466700.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("01.jpg") !important; background-position: center; }
+body.theme-forest[data-active-page="stats"] { background-image: linear-gradient(rgba(231,245,228,0.35), rgba(231,245,228,0.35)), url("https://images.pexels.com/photos/35489776/free-photo-of-autumn-sunlight-in-foggy-german-forest-path.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("01.jpg"); background-position: center; }
+body.theme-forest[data-active-page="stats"] #stats .page-banner { background-image: url("https://images.pexels.com/photos/35489776/free-photo-of-autumn-sunlight-in-foggy-german-forest-path.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("01.jpg") !important; background-position: center; }
+body.theme-forest[data-active-page="diary"] { background-image: linear-gradient(rgba(231,245,228,0.35), rgba(231,245,228,0.35)), url("https://images.pexels.com/photos/6001095/pexels-photo-6001095.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("01.jpg"); background-position: center; }
+body.theme-forest[data-active-page="diary"] #diary .page-banner { background-image: url("https://images.pexels.com/photos/6001095/pexels-photo-6001095.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("01.jpg") !important; background-position: center; }
+body.theme-forest[data-active-page="mood"] { background-image: linear-gradient(rgba(231,245,228,0.35), rgba(231,245,228,0.35)), url("https://images.pexels.com/photos/20618007/free-photo-of-dirt-road-in-evergreen-forest-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("01.jpg"); background-position: center; }
+body.theme-forest[data-active-page="mood"] #mood .page-banner { background-image: url("https://images.pexels.com/photos/20618007/free-photo-of-dirt-road-in-evergreen-forest-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("01.jpg") !important; background-position: center; }
+body.theme-school[data-active-page="timer"] { background-image: linear-gradient(rgba(236,246,255,0.35), rgba(236,246,255,0.35)), url("volley-timer.svg"), url("02.jpg"); background-position: center; }
+body.theme-school[data-active-page="timer"] #timer .page-banner { background-image: url("volley-timer.svg"), url("02.jpg") !important; background-position: center; }
+body.theme-school[data-active-page="stats"] { background-image: linear-gradient(rgba(236,246,255,0.35), rgba(236,246,255,0.35)), url("volley-stats.svg"), url("02.jpg"); background-position: center; }
+body.theme-school[data-active-page="stats"] #stats .page-banner { background-image: url("volley-stats.svg"), url("02.jpg") !important; background-position: center; }
+body.theme-school[data-active-page="diary"] { background-image: linear-gradient(rgba(236,246,255,0.35), rgba(236,246,255,0.35)), url("volley-diary.svg"), url("02.jpg"); background-position: center; }
+body.theme-school[data-active-page="diary"] #diary .page-banner { background-image: url("volley-diary.svg"), url("02.jpg") !important; background-position: center; }
+body.theme-school[data-active-page="mood"] { background-image: linear-gradient(rgba(236,246,255,0.35), rgba(236,246,255,0.35)), url("volley-mood.svg"), url("02.jpg"); background-position: center; }
+body.theme-school[data-active-page="mood"] #mood .page-banner { background-image: url("volley-mood.svg"), url("02.jpg") !important; background-position: center; }
+body.theme-pet[data-active-page="timer"] { background-image: linear-gradient(rgba(255,240,245,0.35), rgba(255,240,245,0.35)), url("https://images.pexels.com/photos/46024/pexels-photo-46024.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("03-banner.jpg"); background-position: center; }
+body.theme-pet[data-active-page="timer"] #timer .page-banner { background-image: url("https://images.pexels.com/photos/46024/pexels-photo-46024.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("03-banner.jpg") !important; background-position: center; }
+body.theme-pet[data-active-page="stats"] { background-image: linear-gradient(rgba(255,240,245,0.35), rgba(255,240,245,0.35)), url("https://images.pexels.com/photos/16440218/pexels-photo-16440218.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("03-banner.jpg"); background-position: center; }
+body.theme-pet[data-active-page="stats"] #stats .page-banner { background-image: url("https://images.pexels.com/photos/16440218/pexels-photo-16440218.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("03-banner.jpg") !important; background-position: center; }
+body.theme-pet[data-active-page="diary"] { background-image: linear-gradient(rgba(255,240,245,0.35), rgba(255,240,245,0.35)), url("https://images.pexels.com/photos/35711491/pexels-photo-35711491.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("03-banner.jpg"); background-position: center; }
+body.theme-pet[data-active-page="diary"] #diary .page-banner { background-image: url("https://images.pexels.com/photos/35711491/pexels-photo-35711491.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("03-banner.jpg") !important; background-position: center; }
+body.theme-pet[data-active-page="mood"] { background-image: linear-gradient(rgba(255,240,245,0.35), rgba(255,240,245,0.35)), url("https://images.pexels.com/photos/16366333/pexels-photo-16366333.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("03-banner.jpg"); background-position: center; }
+body.theme-pet[data-active-page="mood"] #mood .page-banner { background-image: url("https://images.pexels.com/photos/16366333/pexels-photo-16366333.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("03-banner.jpg") !important; background-position: center; }
+body.theme-cafe[data-active-page="timer"] { background-image: linear-gradient(rgba(250,240,225,0.35), rgba(250,240,225,0.35)), url("https://images.pexels.com/photos/32991187/free-photo-of-rustic-cafe-interior-with-wooden-decor-and-plants.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("04.jpg"); background-position: center; }
+body.theme-cafe[data-active-page="timer"] #timer .page-banner { background-image: url("https://images.pexels.com/photos/32991187/free-photo-of-rustic-cafe-interior-with-wooden-decor-and-plants.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("04.jpg") !important; background-position: center; }
+body.theme-cafe[data-active-page="stats"] { background-image: linear-gradient(rgba(250,240,225,0.35), rgba(250,240,225,0.35)), url("https://images.pexels.com/photos/5018374/pexels-photo-5018374.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("04.jpg"); background-position: center; }
+body.theme-cafe[data-active-page="stats"] #stats .page-banner { background-image: url("https://images.pexels.com/photos/5018374/pexels-photo-5018374.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("04.jpg") !important; background-position: center; }
+body.theme-cafe[data-active-page="diary"] { background-image: linear-gradient(rgba(250,240,225,0.35), rgba(250,240,225,0.35)), url("https://images.pexels.com/photos/4450335/pexels-photo-4450335.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("04.jpg"); background-position: center; }
+body.theme-cafe[data-active-page="diary"] #diary .page-banner { background-image: url("https://images.pexels.com/photos/4450335/pexels-photo-4450335.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("04.jpg") !important; background-position: center; }
+body.theme-cafe[data-active-page="mood"] { background-image: linear-gradient(rgba(250,240,225,0.35), rgba(250,240,225,0.35)), url("https://images.pexels.com/photos/1581554/pexels-photo-1581554.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("04.jpg"); background-position: center; }
+body.theme-cafe[data-active-page="mood"] #mood .page-banner { background-image: url("https://images.pexels.com/photos/1581554/pexels-photo-1581554.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("04.jpg") !important; background-position: center; }
+body.theme-minimal[data-active-page="timer"] { background-image: linear-gradient(rgba(245,247,248,0.22), rgba(245,247,248,0.22)), url("minimal-timer.jpg"), url("05.jpg"); background-position: center; }
+body.theme-minimal[data-active-page="timer"] #timer .page-banner { background-image: url("minimal-timer.jpg"), url("05.jpg") !important; background-position: center; }
+body.theme-minimal[data-active-page="stats"] { background-image: linear-gradient(rgba(245,247,248,0.22), rgba(245,247,248,0.22)), url("minimal-stats.jpg"), url("05.jpg"); background-position: center; }
+body.theme-minimal[data-active-page="stats"] #stats .page-banner { background-image: url("minimal-stats.jpg"), url("05.jpg") !important; background-position: center; }
+body.theme-minimal[data-active-page="diary"] { background-image: linear-gradient(rgba(245,247,248,0.22), rgba(245,247,248,0.22)), url("minimal-diary.jpg"), url("05.jpg"); background-position: center; }
+body.theme-minimal[data-active-page="diary"] #diary .page-banner { background-image: url("minimal-diary.jpg"), url("05.jpg") !important; background-position: center; }
+body.theme-minimal[data-active-page="mood"] { background-image: linear-gradient(rgba(245,247,248,0.22), rgba(245,247,248,0.22)), url("minimal-mood.jpg"), url("05.jpg"); background-position: center; }
+body.theme-minimal[data-active-page="mood"] #mood .page-banner { background-image: url("minimal-mood.jpg"), url("05.jpg") !important; background-position: center; }
