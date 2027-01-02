@@ -1,4 +1,3 @@
-```javascript
 // 資料儲存
 function readStoredDiaries() {
   try {
