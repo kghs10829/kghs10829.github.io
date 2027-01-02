@@ -24,7 +24,7 @@
 body {
   font-family: "Noto Sans TC", sans-serif;
   background-color: var(--bg);
-  background-image: linear-gradient(rgba(245, 249, 250, .66), rgba(245, 249, 250, .66)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=90");
+  background-image: linear-gradient(rgba(245, 249, 250, .66), rgba(245, 249, 250, .66)), url("images/01.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -103,11 +103,11 @@ body.theme-minimal {
 /* ===== 五種全螢幕主題背景 ===== */
 
 body.theme-forest {
-  background-image: linear-gradient(rgba(239, 247, 238, .58), rgba(239, 247, 238, .58)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=90");
+  background-image: linear-gradient(rgba(239, 247, 238, .58), rgba(239, 247, 238, .58)), url("images/01.jpg");
 }
 
 body.theme-school {
-  background-image: linear-gradient(rgba(238, 247, 255, .30), rgba(238, 247, 255, .30)), url("theme-school-anime.png");
+  background-image: linear-gradient(rgba(238, 247, 255, .30), rgba(238, 247, 255, .30)), url("images/02.jpg");
 }
 
 body.theme-school {
@@ -115,15 +115,15 @@ body.theme-school {
 }
 
 body.theme-pet {
-  background-image: linear-gradient(rgba(255, 241, 245, .48), rgba(255, 241, 245, .48)), url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=2200&q=90");
+  background-image: linear-gradient(rgba(255, 241, 245, .48), rgba(255, 241, 245, .48)), url("images/03.jpg");
 }
 
 body.theme-cafe {
-  background-image: linear-gradient(rgba(250, 242, 231, .48), rgba(250, 242, 231, .48)), url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2200&q=90");
+  background-image: linear-gradient(rgba(250, 242, 231, .48), rgba(250, 242, 231, .48)), url("images/04.jpg");
 }
 
 body.theme-minimal {
-  background-image: linear-gradient(rgba(245, 247, 248, .60), rgba(245, 247, 248, .60)), url("https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=2200&q=90");
+  background-image: linear-gradient(rgba(245, 247, 248, .60), rgba(245, 247, 248, .60)), url("images/05.jpg");
 }
 
 /* ===== 頂部導覽列 ===== */
@@ -337,24 +337,24 @@ body.theme-minimal {
 /* ===== 主題縮圖：五張圖片同時顯示 ===== */
 
 .forest-preview {
-  background-image: url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85");
+  background-image: url("images/01.jpg");
 }
 
 .school-preview {
-  background-image: url("theme-school-anime.png");
+  background-image: url("images/02.jpg");
   background-position: center 54%;
 }
 
 .pet-preview {
-  background-image: url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=85");
+  background-image: url("images/03.jpg");
 }
 
 .cafe-preview {
-  background-image: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85");
+  background-image: url("images/04.jpg");
 }
 
 .minimal-preview {
-  background-image: url("https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=85");
+  background-image: url("images/05.jpg");
 }
 
 /* 功能頁橫幅保留標題區，但背景改由整個頁面主題承接 */
@@ -897,23 +897,23 @@ body {
 /* 五個主題各自使用不同的色彩氣氛，避免整站看起來同一張圖。 */
 
 body.theme-forest {
-  background-image: linear-gradient(135deg, rgba(231,245,228,.78), rgba(190,218,195,.48)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=85");
+  background-image: linear-gradient(135deg, rgba(231,245,228,.78), rgba(190,218,195,.48)), url("images/01.jpg");
 }
 
 body.theme-school {
-  background-image: linear-gradient(135deg, rgba(226,242,255,.40), rgba(255,245,225,.28)), url("theme-school-anime.png");
+  background-image: linear-gradient(135deg, rgba(226,242,255,.40), rgba(255,245,225,.28)), url("images/02.jpg");
 }
 
 body.theme-pet {
-  background-image: linear-gradient(135deg, rgba(255,238,244,.70), rgba(255,220,229,.48)), url("https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=2200&q=85");
+  background-image: linear-gradient(135deg, rgba(255,238,244,.70), rgba(255,220,229,.48)), url("images/03.jpg");
 }
 
 body.theme-cafe {
-  background-image: linear-gradient(135deg, rgba(250,238,220,.72), rgba(223,202,178,.48)), url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2200&q=85");
+  background-image: linear-gradient(135deg, rgba(250,238,220,.72), rgba(223,202,178,.48)), url("images/04.jpg");
 }
 
 body.theme-minimal {
-  background-image: linear-gradient(135deg, rgba(239,244,247,.82), rgba(207,219,227,.58)), url("https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=2200&q=85");
+  background-image: linear-gradient(135deg, rgba(239,244,247,.42), rgba(207,219,227,.22)), url("images/05.jpg");
 }
 
 /* 每個功能頁再加不同柔和色調；校園主題保留運動漫畫場景的清爽感。 */
@@ -971,4 +971,66 @@ body[data-active-page="settings"] .page-banner {
   body {
     background-attachment: scroll;
   }
+}
+
+/* ===== 主題圖片顯示位置 ===== */
+body.theme-pet { background-position: center 62%; }
+.pet-preview { background-position: center 62%; }
+.school-preview { background-position: 65% 30%; }
+
+@media (max-width: 700px) {
+  body[data-active-page].theme-school { background-position: 65% center; }
+}
+
+/* 直接放在背景上的文字加底色，深色圖片上也看得清楚 */
+.section-heading,
+.journal-heading,
+.tip-text,
+footer {
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+/* 首頁橫幅按鈕維持白底 */
+.main-content button.banner-button {
+  background-color: #fff;
+  color: #476779;
+}
+
+/* ===== 各主題、各功能頁背景（網路圖片失敗時顯示本機圖片） ===== */
+body.theme-forest { --veil: rgba(239,247,238,.40); --photo: url("https://images.pexels.com/photos/12466700/pexels-photo-12466700.jpeg?auto=compress&cs=tinysrgb&w=1920"); --local: url("images/01.jpg"); }
+body.theme-forest[data-active-page="timer"] { --photo: url("https://images.pexels.com/photos/6001095/pexels-photo-6001095.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
+body.theme-forest[data-active-page="stats"] { --photo: url("https://images.pexels.com/photos/35489776/pexels-photo-35489776/free-photo-of-autumn-sunlight-in-foggy-german-forest-path.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
+body.theme-forest[data-active-page="diary"] { --photo: url("https://images.pexels.com/photos/217114/pexels-photo-217114.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
+body.theme-forest[data-active-page="mood"] { --photo: url("https://images.pexels.com/photos/20618007/pexels-photo-20618007/free-photo-of-dirt-road-in-evergreen-forest-at-sunset.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
+.forest-preview { background-image: url("https://images.pexels.com/photos/12466700/pexels-photo-12466700.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("images/01.jpg"); }
+body.theme-school { --veil: rgba(235,245,255,.40); --photo: url("https://cdn.pixabay.com/photo/2022/05/04/22/45/fantasy-7174907_1280.jpg"); --local: url("images/02.jpg"); }
+body.theme-school[data-active-page="timer"] { --photo: url("https://cdn.pixabay.com/photo/2017/01/12/00/47/sky-1973378_1280.jpg"); }
+body.theme-school[data-active-page="stats"] { --photo: url("https://cdn.pixabay.com/photo/2018/07/03/07/11/sky-3513221_1280.jpg"); }
+body.theme-school[data-active-page="diary"] { --photo: url("https://cdn.pixabay.com/photo/2017/02/22/15/47/water-2089745_1280.jpg"); }
+body.theme-school[data-active-page="mood"] { --photo: url("https://cdn.pixabay.com/photo/2024/08/17/10/25/ai-generated-8975563_1280.jpg"); }
+.school-preview { background-image: url("https://cdn.pixabay.com/photo/2022/05/04/22/45/fantasy-7174907_1280.jpg"), url("images/02.jpg"); }
+body.theme-pet { --veil: rgba(255,241,245,.40); --photo: url("https://cdn.pixabay.com/photo/2015/02/05/12/35/dog-624952_1280.jpg"); --local: url("images/03.jpg"); }
+body.theme-pet[data-active-page="timer"] { --photo: url("https://cdn.pixabay.com/photo/2017/08/07/18/57/dog-2606759_1280.jpg"); }
+body.theme-pet[data-active-page="stats"] { --photo: url("https://cdn.pixabay.com/photo/2017/06/27/00/47/dog-2445790_640.jpg"); }
+body.theme-pet[data-active-page="diary"] { --photo: url("https://cdn.pixabay.com/photo/2022/05/04/15/42/dog-7174266_640.jpg"); }
+body.theme-pet[data-active-page="mood"] { --photo: url("https://cdn.pixabay.com/photo/2015/11/16/14/43/cat-1045782_640.jpg"); }
+.pet-preview { background-image: url("https://cdn.pixabay.com/photo/2015/02/05/12/35/dog-624952_1280.jpg"), url("images/03.jpg"); }
+body.theme-cafe { --veil: rgba(250,242,231,.40); --photo: url("https://images.pexels.com/photos/32991187/pexels-photo-32991187/free-photo-of-rustic-cafe-interior-with-wooden-decor-and-plants.jpeg?auto=compress&cs=tinysrgb&w=1920"); --local: url("images/04.jpg"); }
+body.theme-cafe[data-active-page="timer"] { --photo: url("https://images.pexels.com/photos/5018374/pexels-photo-5018374.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
+body.theme-cafe[data-active-page="stats"] { --photo: url("https://images.pexels.com/photos/1581554/pexels-photo-1581554.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
+body.theme-cafe[data-active-page="diary"] { --photo: url("https://images.pexels.com/photos/1675666/pexels-photo-1675666.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
+body.theme-cafe[data-active-page="mood"] { --photo: url("https://images.pexels.com/photos/4450335/pexels-photo-4450335.jpeg?auto=compress&cs=tinysrgb&w=1920"); }
+.cafe-preview { background-image: url("https://images.pexels.com/photos/32991187/pexels-photo-32991187/free-photo-of-rustic-cafe-interior-with-wooden-decor-and-plants.jpeg?auto=compress&cs=tinysrgb&w=1920"), url("images/04.jpg"); }
+body.theme-minimal { --veil: rgba(245,247,248,.40); --photo: url("images/minimal-home.jpg"); --local: url("images/05.jpg"); }
+body.theme-minimal[data-active-page="timer"] { --photo: url("images/minimal-timer.jpg"); }
+body.theme-minimal[data-active-page="stats"] { --photo: url("images/minimal-stats.jpg"); }
+body.theme-minimal[data-active-page="diary"] { --photo: url("images/minimal-diary.jpg"); }
+body.theme-minimal[data-active-page="mood"] { --photo: url("images/minimal-mood.jpg"); }
+.minimal-preview { background-image: url("images/minimal-home.jpg"), url("images/05.jpg"); }
+body[class], body[class][data-active-page] {
+  background-image: linear-gradient(var(--veil), var(--veil)), var(--photo), var(--local);
+  background-size: cover;
+  background-position: center;
 }

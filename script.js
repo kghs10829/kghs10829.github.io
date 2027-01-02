@@ -115,6 +115,8 @@ let timerInterval = null;
 let remainingSeconds = 25 * 60;
 let totalSeconds = 25 * 60;
 let timerRunning = false;
+let savedSeconds = 0; // 本次計時中，已經儲存的秒數
+let endTime = 0;      // 預計結束的時間點（毫秒）
 
 function updateTimerDisplay() {
   const min = Math.floor(remainingSeconds / 60);
@@ -125,54 +127,67 @@ function updateTimerDisplay() {
     String(sec).padStart(2, "0");
 }
 
+// 依實際時間計算剩餘秒數，手機鎖屏或電腦休眠後仍然準確
+function syncRemaining() {
+  if (!timerRunning) return;
+  remainingSeconds = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+  updateTimerDisplay();
+}
+
+// 只儲存尚未儲存過的時間，避免重複或遺失
+function saveProgress() {
+  syncRemaining();
+  const unsaved = totalSeconds - remainingSeconds - savedSeconds;
+  if (unsaved <= 0) return;
+
+  saveTimerRecord(unsaved);
+  savedSeconds += unsaved;
+  updateHome();
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+}
+
+function tick() {
+  syncRemaining();
+  if (remainingSeconds > 0) return;
+
+  saveProgress();
+  stopTimer();
+
+  remainingSeconds = totalSeconds;
+  savedSeconds = 0;
+  updateTimerDisplay();
+
+  document.getElementById("timerStatus").textContent =
+    "🎉 太棒了！完成今天的讀書任務！";
+
+  alert("讀書時間完成！記得休息一下喔！");
+}
+
 function startTimer() {
   if (timerRunning) return;
   if (remainingSeconds <= 0) return;
 
   timerRunning = true;
+  endTime = Date.now() + remainingSeconds * 1000;
 
   document.getElementById("timerStatus").textContent =
     "📚 專心讀書中，加油！";
 
-  timerInterval = setInterval(() => {
-    remainingSeconds--;
-    updateTimerDisplay();
-
-    if (remainingSeconds <= 0) {
-      clearInterval(timerInterval);
-      timerRunning = false;
-
-      saveTimerRecord(totalSeconds);
-
-      remainingSeconds = totalSeconds;
-      updateTimerDisplay();
-
-      document.getElementById("timerStatus").textContent =
-        "🎉 太棒了！完成今天的讀書任務！";
-
-      alert("讀書時間完成！記得休息一下喔！");
-      updateHome();
-    }
-  }, 1000);
+  timerInterval = setInterval(tick, 250);
 }
 
 function pauseTimer() {
   if (!timerRunning) return;
 
-  clearInterval(timerInterval);
-  timerRunning = false;
-
-  const elapsed = totalSeconds - remainingSeconds;
-
-  if (elapsed > 0) {
-    saveTimerRecord(elapsed);
-    totalSeconds = remainingSeconds;
-  }
+  saveProgress();
+  stopTimer();
 
   document.getElementById("timerStatus").textContent =
     "計時已暫停，已完成時間已經保存。";
-
-  updateHome();
 }
 
 function resetTimer() {
@@ -183,10 +198,13 @@ function resetTimer() {
     return;
   }
 
-  clearInterval(timerInterval);
-  timerRunning = false;
+  // 重設前先保存已經讀過的時間
+  saveProgress();
+  stopTimer();
+
   totalSeconds = minutes * 60;
   remainingSeconds = totalSeconds;
+  savedSeconds = 0;
 
   updateTimerDisplay();
 
@@ -194,10 +212,10 @@ function resetTimer() {
     "準備好就開始今天的讀書任務吧！";
 }
 
-function setPomodoro() {
-  clearInterval(timerInterval);
-  timerRunning = false;
+// 關閉或重新整理頁面時，保存尚未儲存的時間
+window.addEventListener("pagehide", saveProgress);
 
+function setPomodoro() {
   document.getElementById("timerMinutes").value = 25;
   resetTimer();
 }
@@ -330,7 +348,8 @@ function deleteDiary(id) {
 // ======================================
 
 function getTotal(items) {
-  return items.reduce((sum, item) => sum + item.time, 0);
+  const sum = items.reduce((total, item) => total + item.time, 0);
+  return Math.round(sum * 100) / 100;
 }
 
 function getDateRange() {
@@ -689,6 +708,26 @@ function clearMoodResult() {
   }
 }
 
+function findMood(mood) {
+  // 先處理否定詞：「不開心」視為難過，「不累」則不算疲累
+  const text = mood.toLowerCase()
+    .replace(/(不|沒有|沒)(太|很|怎麼|那麼)?(開心|快樂|高興|幸福|順利|滿足)/g, "難過")
+    .replace(/(不|沒有|沒)(太|很|怎麼|那麼)?(累|難過|傷心|焦慮|緊張|擔心|生氣|害怕)/g, "");
+
+  const hits = moodPools.flatMap(pool =>
+    pool.keywords
+      .filter(word => text.includes(word))
+      .map(word => ({ pool, word }))
+  );
+
+  // 較長的詞優先，例如「煩躁」不會只被當成「煩」
+  const best = hits.find(hit =>
+    !hits.some(other => other.word !== hit.word && other.word.includes(hit.word))
+  );
+
+  return best?.pool;
+}
+
 function recommendMood() {
   const input = document.getElementById("moodInput");
   const mood = input.value.trim();
@@ -701,11 +740,7 @@ function recommendMood() {
     return;
   }
 
-  const normalized = mood.toLowerCase();
-
-  const matched = moodPools.find(item =>
-    item.keywords.some(word => normalized.includes(word))
-  );
+  const matched = findMood(mood);
 
   const fallback =
     neutralMoodPool[Math.floor(Math.random() * neutralMoodPool.length)];
