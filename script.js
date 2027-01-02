@@ -1,3 +1,4 @@
+```javascript
 // 資料儲存
 function readStoredDiaries() {
   try {
@@ -22,7 +23,10 @@ function readStoredDiaries() {
 let diaries = readStoredDiaries();
 let currentTheme = localStorage.getItem("studyTheme") || "school";
 const validThemes = ["forest", "school", "pet", "cafe", "minimal"];
-if (!validThemes.includes(currentTheme)) currentTheme = "school";
+
+if (!validThemes.includes(currentTheme)) {
+  currentTheme = "school";
+}
 
 function saveData() {
   try {
@@ -50,12 +54,18 @@ function showPage(pageId) {
 
   const targetPage = document.getElementById(pageId);
   if (!targetPage) return;
+
   targetPage.classList.add("active");
+
+  // 每個功能頁套用不同的場景色調，避免切換頁面時背景完全相同。
+  document.body.dataset.activePage = pageId;
+
   document.querySelectorAll("[data-page-target]").forEach(button => {
     if (button.classList.contains("nav-btn")) {
       button.classList.toggle("active", button.dataset.pageTarget === pageId);
     }
   });
+
   document.getElementById("sidebar")?.classList.remove("open");
   document.getElementById("menuToggle")?.setAttribute("aria-expanded", "false");
 
@@ -78,11 +88,16 @@ function showPage(pageId) {
 
 function changeTheme(theme) {
   if (!validThemes.includes(theme)) return;
+
   document.body.className = "theme-" + theme;
   currentTheme = theme;
-  try { localStorage.setItem("studyTheme", theme); } catch (error) {
+
+  try {
+    localStorage.setItem("studyTheme", theme);
+  } catch (error) {
     console.warn("無法儲存主題設定。", error);
   }
+
   document.querySelectorAll(".theme-option").forEach(button => {
     const selected = button.dataset.theme === theme;
     button.classList.toggle("selected", selected);
@@ -113,10 +128,7 @@ function updateTimerDisplay() {
 
 function startTimer() {
   if (timerRunning) return;
-
-  if (remainingSeconds <= 0) {
-    return;
-  }
+  if (remainingSeconds <= 0) return;
 
   timerRunning = true;
 
@@ -166,6 +178,7 @@ function pauseTimer() {
 
 function resetTimer() {
   const minutes = Number(document.getElementById("timerMinutes").value);
+
   if (!Number.isInteger(minutes) || minutes < 1 || minutes > 300) {
     alert("請輸入1至300之間的整數分鐘！");
     return;
@@ -187,7 +200,6 @@ function setPomodoro() {
   timerRunning = false;
 
   document.getElementById("timerMinutes").value = 25;
-
   resetTimer();
 }
 
@@ -257,12 +269,17 @@ function addDiary() {
 
 function renderDiaries() {
   const list = document.getElementById("diaryList");
+  const count = document.getElementById("diaryCount");
 
   list.innerHTML = "";
 
   const sorted = [...diaries].sort((a, b) =>
     b.date.localeCompare(a.date)
   );
+
+  if (count) {
+    count.textContent = "共 " + sorted.length + " 筆紀錄";
+  }
 
   if (sorted.length === 0) {
     list.innerHTML = "<p>目前還沒有讀書紀錄，開始記錄今天的努力吧！</p>";
@@ -280,7 +297,9 @@ function renderDiaries() {
     date.textContent = "📅 日期：" + item.date;
 
     const time = document.createElement("p");
-    const displayTime = Number(item.time).toLocaleString("zh-TW", { maximumFractionDigits: 2 });
+    const displayTime = Number(item.time).toLocaleString("zh-TW", {
+      maximumFractionDigits: 2
+    });
     time.textContent = "⏱️ 學習時間：" + displayTime + " 分鐘";
 
     const note = document.createElement("p");
@@ -353,7 +372,8 @@ function updateStats() {
   );
 
   const monthData = diaries.filter(item =>
-    item.date.startsWith(range.month) && item.date <= range.today
+    item.date.startsWith(range.month) &&
+    item.date <= range.today
   );
 
   const todayTime = getTotal(todayData);
@@ -394,15 +414,20 @@ function updateStats() {
   if (typeof Chart === "undefined") {
     document.querySelectorAll(".chart-card").forEach(card => {
       let notice = card.querySelector(".chart-notice");
+
       if (!notice) {
         notice = document.createElement("p");
         notice.className = "chart-notice";
         card.appendChild(notice);
       }
-      notice.textContent = "圖表程式載入失敗，請確認網路連線後重新整理頁面。";
+
+      notice.textContent =
+        "圖表程式載入失敗，請確認網路連線後重新整理頁面。";
     });
+
     return;
   }
+
   document.querySelectorAll(".chart-notice").forEach(node => node.remove());
 
   weeklyChart = new Chart(
@@ -441,16 +466,18 @@ function updateStats() {
       (subjects[item.subject] || 0) + item.time;
   });
 
-  if (subjectChart) subjectChart.destroy();
-
   subjectChart = new Chart(
     document.getElementById("subjectChart"),
     {
       type: "doughnut",
       data: {
-        labels: Object.keys(subjects).length ? Object.keys(subjects) : ["尚無紀錄"],
+        labels: Object.keys(subjects).length
+          ? Object.keys(subjects)
+          : ["尚無紀錄"],
         datasets: [{
-          data: Object.keys(subjects).length ? Object.values(subjects) : [1],
+          data: Object.keys(subjects).length
+            ? Object.values(subjects)
+            : [1],
           backgroundColor: [
             "#6489aa",
             "#83b7a1",
@@ -482,7 +509,9 @@ function updateHome() {
   const todayTime = getTotal(todayData);
 
   const days = new Set(
-    diaries.filter(item => item.date <= today).map(item => item.date)
+    diaries
+      .filter(item => item.date <= today)
+      .map(item => item.date)
   );
 
   document.getElementById("todayHours").textContent =
@@ -496,81 +525,225 @@ function updateHome() {
 }
 
 // ======================================
-// 心情推薦功能
+// 心情推薦功能：依文字情緒分類，歌曲跨次不重複
 // ======================================
 
-const moodRecommendations = [
+const moodPools = [
   {
-    keywords: ["難過", "傷心", "失落", "哭", "沮喪", "低落"],
-    quote: "難過的時候不需要勉強自己微笑，給自己一點時間，明天依然有重新開始的機會。",
-    song: "告五人｜好不容易"
+    type: "sad",
+    keywords: [
+      "難過", "傷心", "失落", "哭", "沮喪",
+      "低落", "委屈", "孤單", "失望"
+    ],
+    quote: "不用急著讓自己好起來。先照顧現在的感受，給自己一點空間，慢慢來也沒關係。",
+    songs: [
+      "告五人｜好不容易",
+      "田馥甄｜小幸運",
+      "A-Lin｜有一種悲傷",
+      "陳綺貞｜旅行的意義"
+    ]
   },
   {
-    keywords: ["累", "疲憊", "壓力", "煩", "辛苦", "疲倦"],
-    quote: "休息不是偷懶，而是為了走更長遠的路。今天辛苦了，記得好好照顧自己。",
-    song: "周杰倫｜稻香"
+    type: "tired",
+    keywords: [
+      "累", "疲憊", "壓力", "煩", "辛苦",
+      "疲倦", "想休息", "忙", "沒力氣"
+    ],
+    quote: "休息也是照顧自己的重要方式。今天先把步調放慢，完成一點點就很棒了。",
+    songs: [
+      "周杰倫｜稻香",
+      "盧廣仲｜魚仔",
+      "蘇打綠｜你在煩惱什麼",
+      "理想混蛋｜愚者"
+    ]
   },
   {
-    keywords: ["開心", "快樂", "幸福", "興奮", "高興"],
-    quote: "把今天的快樂好好收藏起來，生活中的小小幸福，就是繼續前進的力量。",
-    song: "YOASOBI｜群青"
+    type: "happy",
+    keywords: [
+      "開心", "快樂", "幸福", "興奮",
+      "高興", "期待", "滿足", "順利", "有趣"
+    ],
+    quote: "把今天的小小快樂收藏起來，這些閃閃發亮的時刻值得被記住。",
+    songs: [
+      "YOASOBI｜群青",
+      "告五人｜愛人錯過",
+      "理想混蛋｜不是因為天氣晴朗才愛你",
+      "五月天｜派對動物"
+    ]
   },
   {
-    keywords: ["考試", "成績", "失敗", "不會", "挫折"],
-    quote: "一次考試不能定義你的價值，重要的不是從來沒有失敗，而是每次跌倒後都願意再站起來。",
-    song: "五月天｜倔強"
+    type: "study",
+    keywords: [
+      "考試", "成績", "失敗", "不會", "挫折",
+      "考不好", "讀不完", "作業", "報告", "讀書"
+    ],
+    quote: "一次的結果不能代表全部的你。把大目標拆成小步驟，先完成眼前能做的一件事。",
+    songs: [
+      "五月天｜倔強",
+      "周杰倫｜聽媽媽的話",
+      "蘇打綠｜相信",
+      "YOASOBI｜祝福"
+    ]
   },
   {
-    keywords: ["焦慮", "緊張", "擔心", "害怕"],
-    quote: "不要因為還沒到達終點，就否定現在努力前進的自己。一步一步來，你已經在進步了。",
-    song: "蘇打綠｜相信"
+    type: "anxious",
+    keywords: [
+      "焦慮", "緊張", "擔心", "害怕",
+      "不安", "慌", "恐慌", "怕", "忐忑"
+    ],
+    quote: "先慢慢呼吸，專注在眼前的一小步。你不需要一次解決所有事情。",
+    songs: [
+      "蘇打綠｜相信",
+      "蔡健雅｜Beautiful Love",
+      "田馥甄｜日常",
+      "五月天｜溫柔"
+    ]
+  },
+  {
+    type: "angry",
+    keywords: [
+      "生氣", "憤怒", "不爽", "討厭",
+      "煩躁", "火大"
+    ],
+    quote: "情緒可以先被看見，不必立刻做出回應。讓自己安靜一下，再決定下一步。",
+    songs: [
+      "五月天｜倔強",
+      "林俊傑｜裂縫中的陽光",
+      "A-Lin｜給我一個理由忘記",
+      "告五人｜唯一"
+    ]
   }
 ];
 
-const defaultRecommendation = {
-  quote: "每個人的步調都不一樣，不必急著和別人比較。只要持續努力，你一定會看見自己的成長。",
-  song: "五月天｜知足"
-};
+const neutralMoodPool = [
+  {
+    quote: "不需要每天都有明確答案，照自己的步調前進就好。",
+    songs: [
+      "盧廣仲｜魚仔",
+      "蘇打綠｜小情歌",
+      "梁靜茹｜勇氣",
+      "蔡健雅｜Letting Go"
+    ]
+  },
+  {
+    quote: "今天願意停下來整理心情，就是照顧自己的開始。",
+    songs: [
+      "五月天｜知足",
+      "田馥甄｜日常",
+      "周杰倫｜晴天",
+      "告五人｜披星戴月的想你"
+    ]
+  }
+];
+
+let usedMoodSongs = [];
+let lastMoodCategory = "";
+let lastMoodSong = "";
+
+function chooseUnusedSong(songs) {
+  let available = songs.filter(song =>
+    !usedMoodSongs.includes(song)
+  );
+
+  if (available.length === 0) {
+    // 同一類歌曲用完後才重置該類；仍優先避開上一首。
+    usedMoodSongs = usedMoodSongs.filter(song =>
+      !songs.includes(song)
+    );
+
+    available = songs.filter(song =>
+      song !== lastMoodSong
+    );
+  }
+
+  const selected =
+    available[Math.floor(Math.random() * available.length)] ||
+    songs[0];
+
+  usedMoodSongs.push(selected);
+  lastMoodSong = selected;
+
+  return selected;
+}
+
+function clearMoodResult() {
+  const result = document.getElementById("moodResult");
+  const songInfo = document.getElementById("songInfo");
+  const quote = document.getElementById("moodQuote");
+
+  if (songInfo) {
+    songInfo.replaceChildren();
+  }
+
+  if (quote) {
+    quote.textContent = "";
+  }
+
+  if (result) {
+    result.hidden = true;
+  }
+
+  const link = document.getElementById("youtubeButton");
+
+  if (link) {
+    link.removeAttribute("href");
+  }
+}
 
 function recommendMood() {
-  const mood = document.getElementById("moodInput")
-    .value.trim();
+  const input = document.getElementById("moodInput");
+  const mood = input.value.trim();
+
+  // 每次送出前先清除上一輪歌曲，避免舊歌殘留。
+  clearMoodResult();
 
   if (!mood) {
     alert("先告訴我你現在的心情吧！💗");
     return;
   }
 
-  let result = defaultRecommendation;
+  const normalized = mood.toLowerCase();
 
-  for (const item of moodRecommendations) {
-    if (item.keywords.some(word => mood.includes(word))) {
-      result = item;
-      break;
-    }
-  }
+  const matched = moodPools.find(item =>
+    item.keywords.some(word => normalized.includes(word))
+  );
+
+  const fallback =
+    neutralMoodPool[Math.floor(Math.random() * neutralMoodPool.length)];
+
+  const category = matched || fallback;
+  const song = chooseUnusedSong(category.songs);
+
+  lastMoodCategory = matched ? matched.type : "neutral";
 
   document.getElementById("moodQuote").textContent =
-    result.quote;
+    category.quote;
 
-  document.getElementById("songInfo").innerHTML = "";
+  const songInfo = document.getElementById("songInfo");
+  const songBox = document.createElement("div");
 
-  const song = document.createElement("div");
-  song.className = "song-box";
-  song.textContent = "🎧 " + result.song;
+  songBox.className = "song-box";
+  songBox.textContent = "🎧 " + song;
 
-  document.getElementById("songInfo").appendChild(song);
+  songInfo.appendChild(songBox);
 
-  const youtubeURL =
+  const youtubeButton = document.getElementById("youtubeButton");
+
+  youtubeButton.href =
     "https://www.youtube.com/results?search_query=" +
-    encodeURIComponent(result.song + " 官方 MV");
+    encodeURIComponent(song + " 官方 MV");
 
-  document.getElementById("youtubeButton").onclick = () => {
-    window.open(youtubeURL, "_blank", "noopener,noreferrer");
-  };
+  youtubeButton.target = "_blank";
+  youtubeButton.rel = "noopener noreferrer";
 
   document.getElementById("moodResult").hidden = false;
 }
+
+// 使用者開始改寫心情時，立即清空上一輪歌曲與推薦內容。
+document.getElementById("moodInput").addEventListener(
+  "input",
+  clearMoodResult
+);
 
 // ======================================
 // 網站初始化與介面事件
@@ -583,27 +756,58 @@ document.querySelectorAll("[data-page-target]").forEach(button => {
   });
 });
 
-document.getElementById("startTimer").addEventListener("click", startTimer);
-document.getElementById("pauseTimer").addEventListener("click", pauseTimer);
-document.getElementById("resetTimer").addEventListener("click", resetTimer);
-document.getElementById("pomodoroButton").addEventListener("click", setPomodoro);
-document.getElementById("saveDiary").addEventListener("click", addDiary);
-document.getElementById("recommendButton").addEventListener("click", recommendMood);
+document.getElementById("startTimer").addEventListener(
+  "click",
+  startTimer
+);
+
+document.getElementById("pauseTimer").addEventListener(
+  "click",
+  pauseTimer
+);
+
+document.getElementById("resetTimer").addEventListener(
+  "click",
+  resetTimer
+);
+
+document.getElementById("pomodoroButton").addEventListener(
+  "click",
+  setPomodoro
+);
+
+document.getElementById("saveDiary").addEventListener(
+  "click",
+  addDiary
+);
+
+document.getElementById("recommendButton").addEventListener(
+  "click",
+  recommendMood
+);
 
 document.querySelectorAll(".theme-option").forEach(button => {
-  button.addEventListener("click", () => changeTheme(button.dataset.theme));
+  button.addEventListener("click", () => {
+    changeTheme(button.dataset.theme);
+  });
 });
 
 const menuToggle = document.getElementById("menuToggle");
+
 menuToggle.addEventListener("click", () => {
   const sidebar = document.getElementById("sidebar");
   const isOpen = sidebar.classList.toggle("open");
+
   menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
 
 const headerDate = document.getElementById("headerDate");
+
 headerDate.textContent = new Intl.DateTimeFormat("zh-TW", {
-  year: "numeric", month: "long", day: "numeric", weekday: "long"
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  weekday: "long"
 }).format(new Date());
 
 renderDiaries();
